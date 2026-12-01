@@ -157,6 +157,13 @@ export const AUDIT_STEPS = [
   "You leave knowing exactly what to fix first",
 ] as const;
 
+// Calendar pop-up subtitle. "Saved" only shows when the lead really reached the Leads CRM
+const PICK_A_SLOT = "Please select a time slot below.";
+export const BOOKING_CALENDAR_SUBTITLE = {
+  saved: `Your details have been saved. ${PICK_A_SLOT}`,
+  default: PICK_A_SLOT,
+} as const;
+
 export const BOOKING_SUBMIT_ERROR =
   "Something went wrong saving your details. Please try again, or email przemek@scalebos.net.";
 

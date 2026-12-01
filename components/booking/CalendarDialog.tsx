@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { CloseIcon } from '@/components/ui/UiIcons';
+import { BOOKING_CALENDAR_SUBTITLE } from '@/lib/content';
 import { isCalendlyBooking, showCalendlyCalendar } from '@/lib/calendly';
 import { markLeadBooked } from '@/lib/lead-api';
 import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
@@ -49,7 +50,7 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
           Pick a time for your audit
         </h3>
         <p className="text-muted text-center mb-4">
-          Your details have been saved. Please select a time slot below.
+          {lead?.id ? BOOKING_CALENDAR_SUBTITLE.saved : BOOKING_CALENDAR_SUBTITLE.default}
         </p>
 
         <div ref={calendarRef} className="relative w-full min-h-0 flex-1 overflow-hidden rounded-xl" />

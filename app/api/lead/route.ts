@@ -39,13 +39,19 @@ const clean = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice
 const text = (v: string) => ({ rich_text: v ? [{ text: { content: v } }] : [] });
 const select = (name: string) => ({ select: { name } });
 
-// "Social media" is a URL field: turn "@handle" or "site.com" into a link
-function toUrl(handle: string): string | null {
-  if (!handle) return null;
+// Turn "@handle" or "site.com" into a link
+function toUrl(handle: string): string {
   if (URL_SCHEME_PATTERN.test(handle)) return handle;
   if (handle.includes('.') && !handle.startsWith('@')) return `https://${handle}`;
   return `https://instagram.com/${handle.replace(LEADING_AT_PATTERN, '')}`;
 }
+
+// "Socials & website" is a Files field in the Leads CRM: the link is saved as an external file,
+// named after what the visitor typed
+const NOTION_FILE_NAME_MAX = 100; // Notion's limit for a file name
+const socialLink = (handle: string) => ({
+  files: [{ name: handle.slice(0, NOTION_FILE_NAME_MAX), type: 'external', external: { url: toUrl(handle) } }],
+});
 
 class NotionError extends Error {
   constructor(readonly status: number, body: string) {
@@ -100,7 +106,7 @@ export async function POST(req: Request) {
   const properties: Record<string, unknown> = {
     'Name + Surname': { title: [{ text: { content: fullName } }] },
     Email: { email },
-    'Social media ': { url: toUrl(handle) },
+    'Socials & website': socialLink(handle),
     'Coaching niche': select(niche),
     'Monthly revenue': select(revenue),
     'Team size': select(teamSize),
