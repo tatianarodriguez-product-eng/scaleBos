@@ -3,7 +3,7 @@ import { SelectChevronIcon } from '@/components/ui/UiIcons';
 import type { LeadField } from '@/lib/lead-form';
 
 export const FIELD_ERROR_CLASS = 'mt-1.5 text-small font-semibold text-danger';
-const LABEL_CLASS = 'mb-1.5 block text-small font-semibold tracking-[0.015rem] text-muted';
+const LABEL_CLASS = 'mb-1.5 block text-small font-semibold tracking-label text-muted';
 const INPUT_BASE_CLASS =
   'h-12 w-full rounded-lg border bg-background px-3.5 text-body placeholder:text-subtle focus:outline-none focus:ring-2 transition-colors';
 

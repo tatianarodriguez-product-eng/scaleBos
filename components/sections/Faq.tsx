@@ -40,7 +40,7 @@ export default function FaqSection() {
       <div className="lg:mx-auto lg:max-w-192">
         <div className="lg:text-center">
           <p className="text-tag font-bold uppercase text-primary">FAQ</p>
-          <h2 id="faq-title" className="text-h2 lg:text-h2-lg font-bold text-foreground mt-3 lg:mt-4">
+          <h2 id="faq-title" className="text-h2 lg:text-h2-lg font-bold text-pretty text-foreground mt-3 lg:mt-4">
             Questions I hear before<br className="hidden lg:block" /> every coach starts their&nbsp;install
           </h2>
         </div>
@@ -61,7 +61,7 @@ export default function FaqSection() {
                     onClick={() => toggleAccordion(index)}
                     className="relative flex w-full items-center justify-between gap-4 text-left before:absolute before:-inset-5 before:content-[''] lg:before:-inset-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                   >
-                    <span className="text-body leading-6.25 font-semibold text-foreground lg:text-title lg:leading-7 lg:tracking-[-0.0125rem]">
+                    <span className="text-body font-bold text-foreground text-pretty lg:text-title-lg">
                       {faq.question}
                     </span>
                     <ChevronDownIcon className={`h-1.75 w-3 shrink-0 text-primary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
@@ -77,7 +77,9 @@ export default function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="text-body lg:text-body-lg text-muted lg:text-balance pt-4 lg:max-w-160 lg:pt-3.75">{faq.answer}</p>
+                    {(typeof faq.answer === 'string' ? faq.answer.split('\n\n') : [faq.answer]).map((paragraph, i) => (
+                      <p key={i} className="text-body lg:text-body-lg text-muted lg:text-balance pt-4 lg:max-w-160 lg:pt-3.75">{paragraph}</p>
+                    ))}
                   </div>
                 </div>
               </div>

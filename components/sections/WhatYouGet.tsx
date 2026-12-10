@@ -1,47 +1,21 @@
-import Image from "next/image";
-import { hubs } from "@/lib/content";
 import { AuditButton } from "@/components/ui/AuditButton";
-import { HubCard } from "@/components/ui/HubCard";
-import screenshots from '@/public/images/system-screenshots.png';
-import MobileScreenshotsCarousel from "./MobileScreenshotsCarousel";
+import { WhatYouGetTabs } from "@/components/ui/WhatYouGetTabs";
 
+// What you get: 3 tabs (Operating System, AI Brain, Power of both; tab 3 was "Connect the two", then "Your week", until 9 Dec), his picks 9 Dec (review pages what-you-get-v10 + connect-links)
 export function WhatYouGet() {
   return (
-    <section id="hubs" aria-labelledby="hubs-title" className="bg-navy-muted">
+    <section id="hubs" aria-labelledby="hubs-title" className="bg-primary-soft">
       <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24">
         <div className="lg:mx-auto lg:max-w-192 lg:text-center">
           <p className="text-tag font-bold uppercase text-primary">What you get</p>
-          <h2 id="hubs-title" className="text-h2 lg:text-h2-lg font-bold text-foreground mt-3 lg:mt-4">
-            An operating system for<br className="hidden lg:block" /> high-ticket coaching businesses
+          <h2 id="hubs-title" className="text-h2 lg:text-h2-lg font-bold text-pretty text-foreground mt-3 lg:mt-4">
+            An AI-powered operating system<br className="hidden lg:block" /> for coaching businesses
           </h2>
-          <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance mt-6 space-y-4 lg:mx-auto lg:max-w-147">
-            <p>
-              I install a <strong>custom-built operating system</strong> so you can scale past €100k/mo while actually working less.
-            </p>
-            <p>
-              It&apos;s built around <strong>8 hubs where everything is connected</strong>:
-            </p>
-          </div>
         </div>
 
-        {/* 8 hubs: stacked on mobile, 2 rows of 4 on desktop */}
-        <div className="mt-6 grid gap-3 md:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-6">
-          {hubs.map((hub, index) => (
-            <HubCard key={hub.name} name={hub.name} body={hub.body} iconIndex={index} />
-          ))}
-        </div>
+        <WhatYouGetTabs />
 
-        {/* System screenshots: fan on desktop, as big as the screen height allows; the button follows right below; swipe carousel on mobile */}
-        <div className="mt-6 lg:mt-14">
-          <div className="hidden lg:mx-auto lg:block lg:w-[min(100%,131vh)]">
-            <Image src={screenshots} alt="ScaleBos system screenshots" className="h-auto w-full" sizes="76rem" />
-          </div>
-          <div className="lg:hidden">
-            <MobileScreenshotsCarousel />
-          </div>
-        </div>
-
-        <div className="mt-6 flex justify-center lg:mt-10">
+        <div className="mt-8 flex justify-center lg:mt-14">
           <AuditButton />
         </div>
       </div>

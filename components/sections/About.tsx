@@ -7,8 +7,8 @@ export default function AboutSection() {
       <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24 grid gap-6 lg:grid-cols-2 lg:gap-x-10">
         <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
           <p className="text-tag font-bold uppercase text-primary">About me</p>
-          <h2 id="about-title" className="text-h2 lg:text-h2-lg font-bold text-foreground mt-3 lg:mt-4">
-            Built by someone<br className="hidden lg:block" /> who&apos;s lived in the chaos too
+          <h2 id="about-title" className="text-h2 lg:text-h2-lg font-bold text-pretty text-foreground mt-3 lg:mt-4">
+            Built by someone who&apos;s<br /> lived in the chaos too
           </h2>
         </div>
 
@@ -29,19 +29,19 @@ export default function AboutSection() {
 
         <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance space-y-4 lg:col-start-2 lg:row-start-2 lg:self-start lg:pb-18">
           <p>
-            Hey, I&apos;m Przemek, and for years,<br className="hidden lg:block" /> <strong>I thought I was just a messy person.</strong>
+            Hey, I&apos;m Przemek, and for years,<br className="hidden xl:block" /> I thought I was <strong>just a messy person</strong>.
           </p>
-          <p>I always missed deadlines, replied to messages too late, and ended most days with half my list undone.</p>
+          <p>I <strong>always missed deadlines</strong>, replied to messages too late, and ended most days with half my list undone.</p>
           <p>
-            After reading dozens of books and testing countless productivity methods,{" "}
-            <strong>I created a system that made me feel in control</strong> for the first time.
+            After testing countless productivity methods,{" "}
+            I created a system that finally made me <strong>feel in control</strong>.
           </p>
           <p>
             That&apos;s when I realized being organized isn&apos;t a trait we&apos;re born with, but{" "}
-            <strong>a skill anyone can learn.</strong>
+            <strong>a skill anyone can learn</strong>.
           </p>
           <p>
-            Now I help coaching founders <strong>get their business in order so it can run without them.</strong>
+            Now I help coaching founders get their business in order so it can <strong>run without them</strong>.
           </p>
         </div>
       </div>

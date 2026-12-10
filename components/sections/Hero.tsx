@@ -8,30 +8,32 @@ export function Hero() {
       <section id="hero" aria-labelledby="hero-title" className="mx-auto w-full max-w-page px-5 md:px-8 pt-8 pb-10 lg:py-16 lg:flex lg:min-h-[min(100svh_-_5rem,64rem)] lg:flex-col lg:justify-center">
         <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,693fr)_minmax(0,483fr)] lg:items-center lg:gap-10">
           {/* Left: copy */}
-          <div className="flex flex-col gap-6 lg:gap-0">
-            <p className="inline-flex w-fit items-center gap-2 text-tag font-bold uppercase tracking-[0.0225rem] text-primary lg:gap-3 lg:tracking-[0.034375rem]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-              For fitness, nutrition, & health coaches
-            </p>
+          {/* Phones: headline to subhead 8px, so the visible gap matches tag to headline (20px each, 10 Dec, his note); subhead to button 16px, so its visible gap matches button to steps (10 Dec) */}
+          <div className="flex flex-col gap-2 lg:gap-0">
+            {/* Tag + headline: 12px apart on phones, 24px from lg (the same gap relative to the headline size) */}
+            <div className="flex flex-col gap-3 lg:gap-6">
+              <p className="text-small font-semibold text-primary lg:text-body-lg">
+                For fitness, nutrition, & health coaches
+              </p>
 
-            <h1
-              id="hero-title"
-              className="text-display leading-[1.2] font-extrabold tracking-[-0.036em] text-foreground lg:mt-6 lg:text-display-lg lg:leading-[1.115] lg:tracking-[-0.0875rem]"
-            >
-              Scale past <span className="text-gradient-blue">€100k/mo</span>
-              <br />
-              without <em className="text-gradient-steel italic">operational chaos</em>
-              <br />& <span className="text-gradient-blue">save 15+ hours</span> each week
-            </h1>
+              <h1
+                id="hero-title"
+                className="text-display font-extrabold text-foreground lg:text-display-lg"
+              >
+                Scale past €100k/mo
+                <br />
+                without <em className="text-gradient-chaos italic">operational chaos</em>
+                <br /><span className="xl:whitespace-nowrap">& <span className="text-gradient-blue">save 30+ hours</span> a week</span>
+              </h1>
+            </div>
 
-            <p className="text-body leading-6.75 text-muted lg:mt-6 lg:max-w-170 lg:text-balance lg:text-title-lg lg:leading-[1.583] lg:font-normal lg:tracking-normal">
-              I install a <strong className="font-semibold text-foreground">done-for-you operating system</strong> in just 4&nbsp;weeks
-              <br className="hidden xl:block" /> so you and your team can run your entire coaching business from one organized, beautifully designed place.
+            <p className="text-body-lg leading-6.75 text-muted lg:mt-6 lg:max-w-170 lg:text-balance lg:text-title-lg lg:leading-9.5 lg:font-normal lg:tracking-normal">
+              I install a done-for-you, <strong className="font-semibold text-foreground">AI-powered operating system</strong><br className="hidden xl:inline" /> so your team and AI&nbsp;agents free up your busy schedule.
             </p>
 
             {/* Button + how the free audit works. Side by side from xl (1280px), stacked below that */}
-            <div className="flex flex-col gap-5 lg:mt-10 xl:flex-row xl:items-center xl:gap-5.5">
-              <AuditButton className="md:self-start xl:shrink-0 xl:self-center" />
+            <div className="mt-2 flex flex-col gap-5 lg:mt-10 xl:flex-row xl:items-center xl:gap-4.5">
+              <AuditButton className="self-start xl:shrink-0 xl:self-center" />
               <ol className="flex flex-col gap-2.5 xl:border-l-2 xl:border-primary-soft xl:pl-4.5">
                 {AUDIT_STEPS.map((step, i) => (
                   <li key={step} className="flex items-center gap-2.5 text-body leading-5.5 text-foreground lg:text-body-lg xl:whitespace-nowrap">
@@ -59,8 +61,8 @@ export function Hero() {
                   sizes="(max-width: 48rem) 92vw, 28rem"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-(image:--gradient-photo-fade) px-5 pt-10 pb-4.5 lg:gap-0 lg:px-4 lg:pb-4">
-                  <p className="text-body leading-6 font-bold text-white lg:text-body-lg lg:leading-6.25 lg:tracking-[-0.0125rem]">Przemek</p>
-                  <p className="text-small leading-4.25 font-semibold text-white/90 lg:leading-4.5 lg:tracking-[0.015rem]">Founder of ScaleBos</p>
+                  <p className="text-body leading-6 font-bold text-white lg:text-body-lg lg:leading-6.25">Przemek</p>
+                  <p className="text-small leading-4.25 font-semibold text-white/90 lg:leading-4.5 lg:tracking-label">Founder of ScaleBos</p>
                 </div>
               </div>
             </div>

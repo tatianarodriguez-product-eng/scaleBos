@@ -17,12 +17,12 @@ export default function BookingSection() {
         {/* Left: what the call is. lg:pt-10 = the form card padding, so "What to do next" lines up with "Full name" */}
         <div className="text-white lg:pt-10">
           <p className="text-tag font-bold uppercase text-primary-soft">What to do next</p>
-          <h2 className="text-h2 lg:text-h2-lg font-bold mt-3 text-white lg:mt-4">
+          <h2 className="text-h2 lg:text-h2-lg font-bold text-pretty mt-3 text-white lg:mt-4">
             Ready to scale past €100k/mo<br className="hidden xl:block" /> while actually working less?
           </h2>
 
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-navy/45 p-5 shadow-call-box lg:max-w-126 lg:p-6">
-            <h3 className="text-title leading-7.25 font-bold lg:text-title-lg lg:leading-8 lg:tracking-[-0.0225rem]">
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-navy/45 p-5 lg:max-w-126 lg:p-6">
+            <h3 className="text-title font-bold text-pretty lg:text-title-lg">
               Book a free 45-minute system audit.
             </h3>
             {/* Same 3 steps as the hero, so the page says one thing about the call */}
@@ -32,7 +32,7 @@ export default function BookingSection() {
                   <span className="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-white/15 text-small font-bold text-white lg:mt-0.75" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className="text-body leading-6.25 text-white lg:text-body-lg lg:leading-7 lg:text-white/90">{item}</span>
+                  <span className="text-body text-white lg:text-body-lg lg:text-white/90">{item}</span>
                 </li>
               ))}
             </ol>

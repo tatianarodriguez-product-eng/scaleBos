@@ -2,6 +2,7 @@ import { ArrowUpIcon, InstagramIcon } from '@/components/ui/UiIcons';
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { CookieSettingsLink } from "@/components/ui/CookieBanner";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 
 // Figma: mobile = stacked with "Back to top" · desktop = one row, 100px tall
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-page px-5 md:px-8 flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:justify-between lg:py-10">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-2">
           <Logo className="lg:h-4 lg:w-23.25" />
-          <span className="text-small text-muted">© 2026 ScaleBos. All rights reserved.</span>
+          <span className="text-small text-muted">© <CurrentYear /> ScaleBos. All rights reserved.</span>
           <Link
             href="https://www.instagram.com/scalebos/"
             target="_blank"

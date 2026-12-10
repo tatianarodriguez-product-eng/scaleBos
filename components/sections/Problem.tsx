@@ -1,47 +1,47 @@
-import { CrossCircleIcon } from '@/components/ui/UiIcons';
-import { chaosItems } from '@/lib/content';
+import { Fragment } from 'react';
+import { WeekCalendar } from '@/components/ui/WeekCalendar';
+import { COACH_WEEK, PROBLEM_STEPS } from '@/lib/content';
+
+// Bold marker in the content lines: **text**
+const BOLD_MARKER = /\*\*(.+?)\*\*/;
+
+function StepLine({ line }: { line: string }) {
+  return line.split(BOLD_MARKER).map((part, i) => (i % 2 === 1 ? <strong key={part}>{part}</strong> : part));
+}
 
 export function Problem() {
   return (
-    <section id="problem" aria-labelledby="problem-title" className="mx-auto w-full max-w-page px-5 md:px-8 pt-14 pb-14 lg:pt-18 lg:pb-24">
-      <p className="text-tag font-bold uppercase text-primary">The real problem</p>
-      <div className="mt-3 lg:mt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
-        <div>
-          <h2 id="problem-title" className="text-h2 lg:text-h2-lg font-bold text-foreground">
-            Your business grew,<br className="hidden lg:block" /> and so did the chaos behind it
-          </h2>
-          <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance mt-6 space-y-4">
-            <p>
-              At the beginning, it was <strong>just you</strong>.
-            </p>
-            <p>
-              You coached every client, scheduled every sales call,<br className="hidden lg:block" /> and edited every reel yourself.
-            </p>
-            <p>
-              After months of grinding, <strong>the business took off</strong>,<br className="hidden lg:block" /> and your calendar filled up.
-            </p>
-            <p>
-              So you <strong>hired your first coach, setter, and editor</strong>, hoping<br className="hidden lg:block" /> you&apos;d
-              finally get your time back.
-            </p>
-            <p>
-              But the more clients you signed and the bigger your team got,<br className="hidden lg:block" />{" "}
-              <strong>the messier everything became</strong>.
-            </p>
-            <p>And now, running your business looks like this:</p>
-          </div>
-        </div>
+    <section id="problem" aria-labelledby="problem-title" className="mx-auto w-full max-w-page px-5 md:px-8 pt-14 pb-14 lg:pt-24 lg:pb-24">
+      {/* Desktop: centred like The hidden cost, the story under the heading, then the calendar */}
+      <div className="lg:text-center">
+        <p className="text-tag font-bold uppercase text-primary">The real problem</p>
+        <h2 id="problem-title" className="text-h2 lg:text-h2-lg font-bold text-pretty mt-3 text-foreground lg:mx-auto lg:mt-4 lg:max-w-192">
+          Your business grew,<br /> and so did the chaos <span className="whitespace-nowrap">behind it</span>
+        </h2>
+      </div>
 
-        <div className="mt-6 rounded-2xl bg-card p-4 shadow-panel lg:mt-0 lg:p-10">
-          <ul className="flex flex-col gap-3 lg:gap-4">
-            {chaosItems.map(([first, second]) => (
-              <li key={first} className="flex gap-3 rounded-lg bg-danger-soft/20 p-3.5 lg:gap-4 lg:p-3">
-                <CrossCircleIcon className="mt-0.5 h-5.5 w-5.5 shrink-0 text-danger" />
-                <span className="text-body lg:text-body-lg leading-6.25 lg:leading-6.5 text-foreground lg:text-balance">{first}<br className="hidden lg:block" /> {second}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* The story in three steps: one soft frame, three columns, fixed desktop line breaks so every column is 3 lines; each text block is centred in its column so the gaps either side of a divider match */}
+      <ol className="mt-8 grid rounded-3xl bg-navy-muted p-6 lg:mx-auto lg:mt-12 lg:w-(--media-width) lg:grid-cols-3 lg:px-0 lg:py-10">
+        {PROBLEM_STEPS.map((step) => (
+          <li
+            key={step.id}
+            className="border-b border-indigo-soft py-5 first:pt-0 last:border-b-0 last:pb-0 lg:border-b-0 lg:border-r lg:px-8 lg:py-0 lg:last:border-r-0"
+          >
+            <p className="text-pretty lg:mx-auto lg:w-fit text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground">
+              {step.lines.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && <br className="hidden xl:block" />}
+                  {i > 0 && ' '}
+                  <StepLine line={line} />
+                </Fragment>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8 lg:mx-auto lg:mt-12 lg:w-(--media-width)">
+        <WeekCalendar {...COACH_WEEK} />
       </div>
     </section>
   );

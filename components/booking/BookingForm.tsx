@@ -76,7 +76,7 @@ export function BookingForm({ onLeadSaved }: { onLeadSaved: (lead: SavedLead) =>
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex h-14 w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-6 text-body leading-5.5 font-semibold lg:text-body-lg text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70 lg:h-16 lg:text-md lg:leading-6 lg:shadow-cta"
+        className="flex h-14 w-full items-center justify-center gap-2.5 rounded-lg bg-primary px-6 text-body leading-5.5 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70 lg:h-16 lg:text-body-lg lg:leading-6 lg:tracking-button lg:shadow-cta"
       >
         {isSubmitting ? 'Sending details...' : 'Book your free system audit'}
         {!isSubmitting && <ArrowRightIcon className="h-4 w-4" />}

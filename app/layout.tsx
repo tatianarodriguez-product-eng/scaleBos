@@ -15,9 +15,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ScaleBos — Scale past €100k/mo without operational chaos",
+  title: "ScaleBos | AI-powered operating system for coaching businesses",
   description:
-    "I install a done-for-you operating system so fitness, nutrition, and health coaches can run their entire business from one organized place.",
+    "I install a done-for-you, AI-powered operating system in 4 weeks, so fitness, nutrition, and health coaches can scale past €100k/mo while working less.",
   metadataBase: new URL("https://scalebos.net"),
 };
 

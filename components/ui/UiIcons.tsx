@@ -18,6 +18,16 @@ export function ArrowRightIcon({ className }: IconProps) {
   );
 }
 
+// "Click me" cursor on the How to fix colour key
+export function ClickIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
+      <path d="M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1" />
+      <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+    </svg>
+  );
+}
+
 export function ArrowUpIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 16 16" strokeWidth="1.8" {...stroke}>
@@ -34,6 +44,22 @@ export function ChevronDownIcon({ className }: IconProps) {
   );
 }
 
+export function ChevronLeftIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 8 14" strokeWidth="1.8" {...stroke}>
+      <path d="M7 1L1 7l6 6" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 8 14" strokeWidth="1.8" {...stroke}>
+      <path d="M1 1l6 6-6 6" />
+    </svg>
+  );
+}
+
 export function SelectChevronIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
@@ -46,6 +72,14 @@ export function CloseIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
       <path d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
+      <path d="M12 5v14M5 12h14" />
     </svg>
   );
 }
@@ -67,24 +101,6 @@ export function CheckCircleIcon({ className }: IconProps) {
   );
 }
 
-export function CheckCircleFilledIcon({ className }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 22 22" aria-hidden="true">
-      <circle cx="11" cy="11" r="11" fill="currentColor" />
-      <path d="M6.8 11.3l2.8 2.8 5.6-6" fill="none" stroke="var(--card)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function CrossCircleIcon({ className }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 22 22" strokeWidth="1.8" {...stroke}>
-      <circle cx="11" cy="11" r="9.5" />
-      <path d="M8.2 8.2l5.6 5.6M13.8 8.2l-5.6 5.6" />
-    </svg>
-  );
-}
-
 export function FlipIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" strokeWidth="1.8" {...stroke}>
@@ -102,6 +118,51 @@ export function InstagramIcon({ className }: IconProps) {
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+// What you get tabs and the Power of both cards
+export function OfficeIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
+      <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+      <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4" />
+    </svg>
+  );
+}
+
+export function SparkleIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" strokeWidth="2" {...stroke}>
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" strokeWidth="2.2" {...stroke}>
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}
+
+export function LongArrowDownIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 14 32" strokeWidth="2" {...stroke}>
+      <path d="M7 2v27M2 24l5 5 5-5" />
+    </svg>
+  );
+}
+
+export function ZoomIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" strokeWidth="1.8" {...stroke}>
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="M10.5 10.5 14 14M7 5v4M5 7h4" />
     </svg>
   );
 }

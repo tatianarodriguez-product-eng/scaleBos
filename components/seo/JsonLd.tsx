@@ -8,7 +8,7 @@ const graph = {
       name: "ScaleBos",
       url: "https://scalebos.net",
       description:
-        "Done-for-you operating systems for fitness, nutrition, and health coaching businesses.",
+        "Done-for-you, AI-powered operating systems for fitness, nutrition, and health coaching businesses.",
       founder: {
         "@type": "Person",
         name: "Przemek",
@@ -20,9 +20,9 @@ const graph = {
     {
       "@type": "Offer",
       "@id": "https://scalebos.net/#offer",
-      name: "Done-for-you operating system",
+      name: "Done-for-you, AI-powered operating system",
       description:
-        "A custom-built operating system so high-ticket coaching businesses can scale past €100k/mo while actually working less.",
+        "A custom-built operating system with an AI Brain connected to your tools, so high-ticket coaching businesses can scale past €100k/mo while actually working less.",
       category: "Business consulting",
       offeredBy: { "@id": "https://scalebos.net/#organization" },
     },

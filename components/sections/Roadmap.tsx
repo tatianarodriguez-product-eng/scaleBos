@@ -1,5 +1,17 @@
-import { roadmapOutcome, steps } from "@/lib/content";
+import type { ReactNode } from "react";
+import { GROWTH_WEEK, roadmapOutcome, steps } from "@/lib/content";
 import { AuditButton } from "../ui/AuditButton";
+import { WeekCalendar } from "../ui/WeekCalendar";
+
+// The result card names the calendar colours: yellow and green are what leaves your week, blue is what's left (growth, "only you").
+// Each word is drawn like a calendar block (same soft fill), with the dark shade of that colour as text so it stays readable on white.
+const outcomeBody: ReactNode = (
+  <>
+    From here, you stop spending your week on <strong className="rounded-md bg-warning-soft px-1.5 font-bold text-warning-deep box-decoration-clone">yellow</strong> and{" "}
+    <strong className="rounded-md bg-success-soft px-1.5 font-bold text-success-deep box-decoration-clone">green</strong> and focus on{" "}
+    <strong className="rounded-md bg-primary-soft px-1.5 font-bold text-primary-deep box-decoration-clone">growing the business</strong>.
+  </>
+);
 
 // Figma desktop: 560px cards alternating left/right, each 118px lower than the last (79px overlap),
 // a centre line with dots and connectors, built from one segment per card (mobile: on the left, cards stacked).
@@ -12,14 +24,13 @@ export default function RoadmapSection() {
       <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24">
         <div className="lg:mx-auto lg:max-w-192 lg:text-center">
           <p className="text-tag font-bold uppercase text-primary-soft">The roadmap</p>
-          <h2 id="roadmap-title" className="text-h2 lg:text-h2-lg font-bold mt-3 text-white lg:mt-4">
+          <h2 id="roadmap-title" className="text-h2 lg:text-h2-lg font-bold text-pretty mt-3 text-white lg:mt-4">
             This isn&apos;t another program<br className="hidden lg:block" /> where you do the work
           </h2>
           <div className="text-body lg:text-body-lg lg:[&_p]:text-balance mt-6 space-y-4 text-white/65 lg:mx-auto lg:max-w-147 [&_strong]:font-bold [&_strong]:text-white">
-            <p>Unlike most consultants, I don&apos;t just give you a plan and expect you to execute it.</p>
+            <p>Unlike most consultants, <strong>I don&apos;t just give you a plan</strong> and expect you to execute it.</p>
             <p>
-              Instead, I deliver a complete <strong>done-for-you implementation</strong> broken down into{" "}
-              <strong>4 simple steps</strong>.
+              Instead, I deliver a complete <strong>done-for-you implementation in 4&nbsp;weeks</strong>, then stay by your side for 60&nbsp;days.
             </p>
           </div>
         </div>
@@ -54,12 +65,17 @@ export default function RoadmapSection() {
                 <article className={`flex flex-col gap-3 rounded-2xl bg-white p-5 lg:gap-4 lg:p-8 ${isOutcome ? "ring-2 ring-primary lg:shadow-outcome" : "lg:shadow-card"}`}>
                   <span className="text-tag font-bold uppercase text-primary">{step.label}</span>
                   <h3 className="text-title lg:text-title-lg font-bold text-foreground">{step.title}</h3>
-                  <p className="text-body lg:text-body-lg text-muted lg:text-balance">{step.description}</p>
+                  <p className="text-body lg:text-body-lg text-muted lg:text-balance">{isOutcome ? outcomeBody : step.description}</p>
                 </article>
               </li>
             );
           })}
         </ol>
+
+        {/* Calendar 3: the week the roadmap arrives at (moved here from What you get, his call 1 Dec) */}
+        <div className="mt-8 lg:mx-auto lg:mt-14 lg:w-(--media-width)">
+          <WeekCalendar {...GROWTH_WEEK} />
+        </div>
 
         <div className="mt-8 flex justify-center lg:mt-14">
           <AuditButton />

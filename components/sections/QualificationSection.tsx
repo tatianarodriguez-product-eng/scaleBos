@@ -14,10 +14,10 @@ function FitList({ items, fit }: { items: readonly string[]; fit: boolean }) {
               <CrossIcon className="mt-0.5 h-3 w-3 text-danger" />
             )}
           </span>
-          <span className="text-body lg:text-body-lg leading-6.25 lg:leading-6.5 text-foreground lg:[text-wrap:wrap]">
+          <span className="text-body lg:text-body-lg text-foreground lg:[text-wrap:wrap]">
             {item.split("\n").map((part, j) => (
               <span key={j}>
-                {j > 0 && <><span className="lg:hidden"> </span><br className="hidden lg:block" /></>}
+                {j > 0 && <><span className="xl:hidden"> </span><br className="hidden xl:block" /></>}
                 {part}
               </span>
             ))}
@@ -33,16 +33,10 @@ export default function QualificationSection() {
     <section aria-labelledby="qualification-title" className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24">
       <div className="lg:mx-auto lg:max-w-192 lg:text-center">
         <p className="text-tag font-bold uppercase text-primary">Is this for you?</p>
-        <h2 id="qualification-title" className="text-h2 lg:text-h2-lg font-bold text-foreground mt-3 lg:mt-4">
-          I only work with
-          <br /> one kind of coaching business
+        <h2 id="qualification-title" className="text-h2 lg:text-h2-lg font-bold text-foreground text-balance mt-3 lg:mt-4">
+          Only 2 installs a month,
+          <br className="hidden lg:inline" /> for one type of client
         </h2>
-        <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance mt-6 space-y-4 lg:mx-auto lg:max-w-147 lg:leading-7">
-          <p>
-            I build <strong>only 2 installs per month</strong>, so I choose carefully who I work with.
-          </p>
-          <p>When the month&apos;s slots are taken, the next start date moves.</p>
-        </div>
       </div>
 
       <div className="mt-6 flex flex-col gap-6 md:grid md:grid-cols-2 lg:mt-14 lg:gap-10">
