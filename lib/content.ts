@@ -166,19 +166,19 @@ interface FaqItem {
 export const faqData: FaqItem[] = [
   {
     question: "How is this different?",
-    answer: "Most solutions give you an app, a template, or an AI chatbot that you have to set up yourself. I build the whole system for you so your team can work from one place, and your AI Brain takes the manual work off your plate."
+    answer: "Most solutions give you an app, a template, or an AI chatbot that you have to set up yourself. I build everything for you, so your team works from one place and your AI\u00A0Brain takes the manual work off your plate."
   },
   {
     question: "Couldn't I just build this myself?",
-    answer: "You could, but you'd first have to map out how your entire business really runs, build the structure around it, import all the data, and train your team to use it, which usually takes at least several months."
+    answer: "You could, but you'd have to map out how your whole business runs, build the system around it, move all your data in, set up the AI, and train your team, which usually takes months."
   },
   {
     question: "Do I need to be technical to use it?",
-    answer: "No, I build and connect everything for you. I show you how it all works in your training and stay with you for 60 days, until you run your whole business from the system without even thinking about it."
+    answer: "No, I build and connect everything for you. Then I train you and your team and stay with you for 60 days, until you run your business from the system without even thinking about it."
   },
   {
     question: "How long does it take?",
-    answer: "An install takes around 4 weeks, depending on your team size and how much needs to be moved in. It goes fastest when you send me every client file, payment record, and Google Doc in the first few days."
+    answer: "An install takes around 4 weeks, depending on your team size and how much data you have. It goes fastest when you send me every client file, payment record, and Google Doc in the first few days."
   },
   {
     question: "Will this disrupt my business?",
@@ -186,7 +186,7 @@ export const faqData: FaqItem[] = [
   },
   {
     question: "Aren't we too small for this?",
-    answer: "It's easier to set this up when your team is small. If you wait, you'll have more clients, more files, and more team members to move over, so the same job gets bigger, slower, and more expensive."
+    answer: "It's easiest to set up while your team is small. If you wait, you'll have more clients, more files, and more team members to move over, so the install takes longer and costs more."
   }
 ] as const;
 // "By the numbers" section (between Is this for you? and About me). Number in blue + rest of the heading, then one line.
@@ -228,6 +228,8 @@ export const COLOR_KEY = [
   { tone: "yellow", text: "What your team should do", shortText: "Your team" },
   { tone: "green", text: "What AI agents should do", shortText: "AI agents" },
 ] as const;
+// The button that brings the whole week back once a colour is picked.
+export const SHOW_ALL_LABEL = "Show all";
 
 // The ad's week (Mon–Fri 7am–7pm = 12 hours a day, plus Saturday), used by 3 calendars.
 // Each event: day index (0 = Monday), start hour, length in hours, label, colour from the ad's sort

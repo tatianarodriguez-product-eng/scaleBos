@@ -1,5 +1,5 @@
 import { ColourKeyCalendar } from '@/components/ui/ColourKeyCalendar';
-import { COLOR_KEY, SORTED_WEEK } from '@/lib/content';
+import { COLOR_KEY, SHOW_ALL_LABEL, SORTED_WEEK } from '@/lib/content';
 
 // The colour key is a row of pills above the week. The week shows all three colours first;
 // clicking a pill leaves only that colour, so "Only 10 hours really need you" proves itself.
@@ -15,7 +15,7 @@ export function HowToFix() {
         </h2>
       </div>
 
-      <ColourKeyCalendar colourKey={COLOR_KEY} calendar={SORTED_WEEK} />
+      <ColourKeyCalendar colourKey={COLOR_KEY} showAllLabel={SHOW_ALL_LABEL} calendar={SORTED_WEEK} />
     </section>
   );
 }

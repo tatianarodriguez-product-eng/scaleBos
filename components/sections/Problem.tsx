@@ -20,8 +20,8 @@ export function Problem() {
         </h2>
       </div>
 
-      {/* The story in three steps: one soft frame, three columns, fixed desktop line breaks so every column is 3 lines; each text block is centred in its column so the gaps either side of a divider match */}
-      <ol className="mt-8 grid rounded-3xl bg-navy-muted p-6 lg:mx-auto lg:mt-12 lg:w-(--media-width) lg:grid-cols-3 lg:px-0 lg:py-10">
+      {/* The story in three steps: one white card (11 Dec: white like the other cards), three columns, fixed desktop line breaks so every column is 3 lines; each text block is centred in its column so the gaps either side of a divider match */}
+      <ol className="mt-8 grid rounded-3xl bg-card p-6 shadow-subtle lg:mx-auto lg:mt-12 lg:w-(--media-width) lg:grid-cols-3 lg:px-0 lg:py-10">
         {PROBLEM_STEPS.map((step) => (
           <li
             key={step.id}

@@ -21,7 +21,7 @@ export default function BookingSection() {
             Ready to scale past €100k/mo<br className="hidden xl:block" /> while actually working less?
           </h2>
 
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-navy/45 p-5 lg:max-w-126 lg:p-6">
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-card p-5 text-foreground shadow-form lg:max-w-126 lg:p-6">
             <h3 className="text-title font-bold text-pretty lg:text-title-lg">
               Book a free 45-minute system audit.
             </h3>
@@ -29,10 +29,10 @@ export default function BookingSection() {
             <ol className="flex flex-col gap-4 lg:gap-3.5">
               {AUDIT_STEPS.map((item, i) => (
                 <li key={item} className="flex gap-3">
-                  <span className="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-white/15 text-small font-bold text-white lg:mt-0.75" aria-hidden="true">
+                  <span className="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-small font-bold text-primary lg:mt-0.75" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span className="text-body text-white lg:text-body-lg lg:text-white/90">{item}</span>
+                  <span className="text-body lg:text-body-lg">{item}</span>
                 </li>
               ))}
             </ol>

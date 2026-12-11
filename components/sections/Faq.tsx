@@ -78,7 +78,7 @@ export default function FaqSection() {
                 >
                   <div className="overflow-hidden">
                     {(typeof faq.answer === 'string' ? faq.answer.split('\n\n') : [faq.answer]).map((paragraph, i) => (
-                      <p key={i} className="text-body lg:text-body-lg text-muted lg:text-balance pt-4 lg:max-w-160 lg:pt-3.75">{paragraph}</p>
+                      <p key={i} className="text-body text-pretty lg:text-body-lg text-muted lg:text-balance pt-4 lg:max-w-160 lg:pt-3.75">{paragraph}</p>
                     ))}
                   </div>
                 </div>
