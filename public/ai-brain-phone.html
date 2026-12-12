@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The AI Brain</title>
+<style>
+/* Phone version of the AI Brain. Context and tools sit either side of a central spine, each orb on its own wire; the team keeps desktop's links
+   (CEO to the four heads, Marketing, Sales and Ads to the crafts). Signals flow top to bottom. Every agent meets the team rail; one lane takes it to Tools.
+   Tap an orb (hover with a mouse) to light its links, as on desktop. */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --bg:#0D0D0D; --orb:#101217; --blue:#2563EB; --blue-hi:#3B82F6; --blue-lt:#60A5FA; --fg:#fff; }
+* { box-sizing:border-box; }
+html, body { margin:0; overflow:hidden; background:var(--bg); color:var(--fg); font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+.brain { position:relative; width:100%; padding:12px 10px; display:flex; flex-direction:column; align-items:center;
+  background: radial-gradient(ellipse 70% 30% at 50% 50%, rgba(37,99,235,.18), rgba(37,99,235,.04) 60%, transparent 80%), var(--bg); }
+svg.wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+path.w { fill:none; stroke:rgba(59,130,246,.55); stroke-width:1.5; stroke-linecap:round; transition:stroke .3s, stroke-width .3s, opacity .3s; }
+.focus path.w { opacity:.18; }
+.focus path.w.lit { opacity:1; stroke:rgba(96,165,250,.95); stroke-width:2; }
+/* an agent's own route to the team rail: drawn only while it is lit, so the resting map stays calm */
+path.w.opt, .focus path.w.opt:not(.lit) { opacity:0; }
+ellipse.ring { fill:none; stroke:rgba(59,130,246,.32); stroke-width:1.2; stroke-dasharray:2 7; animation:turn 60s linear infinite; }
+@keyframes turn { to { stroke-dashoffset:-360; } }
+circle.pulse { fill:#9CC0FF; } circle.halo { fill:rgba(59,130,246,.35); }
+
+/* Section labels: small and quiet (his note 10 Dec: the glowing pills were too big). A dark chip so the wires stop at it,
+   a thin edge, a small live dot; no glow, no shine. */
+.sec { position:relative; z-index:3; display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; font-weight:700; letter-spacing:.18em; line-height:1; color:#A9C1EE; padding:6px 10px 6px 9px; border-radius:99px;
+  background:#0E1730; border:1px solid rgba(96,165,250,.28); }
+.sec::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--blue-lt); animation:blink 2.4s ease-in-out infinite; }
+#s-ag::before { animation-delay:.8s; } #s-tl::before { animation-delay:1.6s; }
+@keyframes blink { 50% { opacity:.35; } }
+
+.side { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(3, auto); column-gap:40px; row-gap:8px; width:100%; margin-top:12px; }
+.side .n { flex-direction:row; gap:8px; }
+.side .n.l { justify-self:end; flex-direction:row-reverse; }
+.side .n.r { justify-self:start; }
+.side .lbl { text-align:left; } .side .n.l .lbl { text-align:right; }
+.n { appearance:none; background:none; border:0; padding:0; margin:0; color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
+.n:focus-visible .orb { outline:2px solid var(--blue-hi); outline-offset:3px; }
+.orb { width:var(--d); height:var(--d); border-radius:50%; display:grid; place-items:center; flex:none;
+  background:radial-gradient(circle at 50% 35%, #1A1E27, var(--orb) 70%); border:1px solid rgba(59,130,246,.55); box-shadow:0 0 18px rgba(37,99,235,.28);
+  transition:opacity .3s, background .3s, border-color .3s, box-shadow .3s; }
+.orb svg { width:42%; height:42%; stroke:#E6E9F0; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; transition:stroke .3s; }
+.lbl { font-size:12px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; line-height:1.15; transition:opacity .3s; text-shadow:0 0 6px var(--bg), 0 0 10px var(--bg); }
+.gap { height:34px; position:relative; z-index:3; display:flex; align-items:center; }
+
+.team { position:relative; z-index:2; width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; padding:2px 0 4px; }
+.tier { display:grid; grid-template-columns:repeat(4, 1fr); width:100%; justify-items:center; }
+.tier.one { grid-template-columns:1fr; }
+.tier.crafts { grid-template-columns:repeat(3, 1fr); padding:0; margin-top:4px; }
+.team .lbl { font-weight:700; font-size:12.5px; }
+.ceo .orb { background:var(--blue); border-color:var(--blue-hi); box-shadow:0 0 0 7px rgba(37,99,235,.16), 0 0 46px rgba(37,99,235,.6); animation:breathe 3.2s ease-in-out infinite; }
+.ceo .orb svg { stroke:#fff; }
+.ceo .lbl { font-size:15px; font-weight:800; }
+@keyframes breathe { 50% { box-shadow:0 0 0 10px rgba(37,99,235,.10), 0 0 60px rgba(37,99,235,.7); } }
+
+/* States, as on desktop: the tapped orb turns blue, its links glow, everything else steps back */
+.focus .n:not(.on):not(.lit) .orb { opacity:.28; }
+.focus .n:not(.on):not(.lit) .lbl { opacity:.3; }
+.focus .ceo:not(.on):not(.lit) .orb { opacity:.45; }
+.n.lit .orb { border-color:var(--blue-lt); box-shadow:0 0 22px rgba(59,130,246,.55); }
+.n.on .orb { background:var(--blue); border-color:var(--blue-hi); box-shadow:0 0 0 7px rgba(37,99,235,.18), 0 0 46px rgba(37,99,235,.65); }
+.n.on .orb svg { stroke:#fff; }
+@media (prefers-reduced-motion: reduce) { .ring, .ceo .orb, .sec::before { animation:none; } }
+</style></head><body>
+<div class="brain" id="brain">
+  <svg class="wires" id="wires" aria-hidden="true"><g id="wl"></g><g id="pl"></g></svg>
+  <span class="sec" id="s-ctx">CONTEXT</span>
+  <div class="side" id="ctx"></div>
+  <div class="gap"><span class="sec" id="s-ag">AGENTS</span></div>
+  <div class="team" id="team"></div>
+  <div class="gap"><span class="sec" id="s-tl">TOOLS</span></div>
+  <div class="side" id="tools" style="margin-top:4px"></div>
+</div>
+<script src="/ai-brain-map.js"></script>
+<script>
+// I, K, T, A, HEADS, CRAFTS, HANDOFFS come from ai-brain-map.js, the same map the desktop page draws
+const CTX = Object.keys(K), TOOLS = Object.keys(T), LEADS = Object.keys(HANDOFFS);
+const node = (id, data, d, cls = "") => `<button type="button" class="n ${cls}" data-id="${id}" aria-label="${data.t}"><span class="orb" style="--d:${d}px"><svg viewBox="0 0 24 24">${I[data.i]}</svg></span><span class="lbl">${data.t}</span></button>`;
+const sides = (ids, src, p) => ids.map((id, n) => node(p + id, src[id], 34, n < 3 ? "l" : "r")).join("");
+document.getElementById("ctx").innerHTML = sides(CTX, K, "k:");
+document.getElementById("tools").innerHTML = sides(TOOLS, T, "t:");
+document.getElementById("team").innerHTML =
+  `<div class="tier one">${node("a:ceo", A.ceo, 52, "ceo")}</div>
+   <div class="tier">${HEADS.map(h => node("a:" + h, A[h], 38)).join("")}</div>
+   <div class="tier crafts">${CRAFTS.map(c => node("a:" + c, A[c], 34)).join("")}</div>`;
+
+// Links, exactly the desktop's: context→agent, tool→agent, CEO→head, head→craft
+const EDGES = [];
+Object.entries(A).forEach(([a, v]) => { v.k.forEach(k => EDGES.push(["k:" + k, "a:" + a])); v.tl.forEach(t => EDGES.push(["t:" + t, "a:" + a])); });
+HEADS.forEach(h => EDGES.push(["a:ceo", "a:" + h]));
+Object.entries(HANDOFFS).forEach(([h, cs]) => cs.forEach(c => EDGES.push(["a:" + h, "a:" + c])));
+
+const brain = document.getElementById("brain"), wl = document.getElementById("wl"), pl = document.getElementById("pl");
+const NS = "http://www.w3.org/2000/svg";
+let routes = [];
+function box(el) { const r = el.getBoundingClientRect(), b = brain.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height, cx: r.left - b.left + r.width / 2, cy: r.top - b.top + r.height / 2, r: r.right - b.left, b: r.bottom - b.top }; }
+const orbOf = id => box(brain.querySelector(`[data-id="${id}"] .orb`));
+const nodeOf = id => box(brain.querySelector(`[data-id="${id}"]`));
+// each wire belongs to one link (key), so a tap lights exactly the links it has
+function path(d, key) {
+  const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("class", "w"); wl.appendChild(p);
+  routes.push({ el: p, key, len: p.getTotalLength() });
+}
+const R = 9;
+function draw() {
+  wl.innerHTML = ""; routes = [];
+  const W = brain.clientWidth, cx = W / 2;
+  const ag = box(document.getElementById("s-ag")), tl = box(document.getElementById("s-tl")), ceo = orbOf("a:ceo");
+  // Context: every orb runs its own short wire into the spine, which drops into the Agents label
+  CTX.forEach((id, n) => { const o = orbOf("k:" + id), x0 = n < 3 ? o.r + 2 : o.x - 2, s = n < 3 ? 1 : -1;
+    path(`M${x0},${o.cy} H${cx - s * R} Q${cx},${o.cy} ${cx},${o.cy + R} V${ag.y}`, "k:" + id); });
+  path(`M${cx},${ag.b} V${ceo.y}`, "in");
+  // Team: the CEO branches to the four heads
+  const ceoB = nodeOf("a:ceo").b + 2;
+  HEADS.forEach(h => { const o = orbOf("a:" + h); path(`M${cx},${ceoB} C${cx},${ceoB + 20} ${o.cx},${o.y - 20} ${o.cx},${o.y}`, "a:ceo>a:" + h); });
+  // the heads that brief the crafts hand work down along one rail
+  const yb = orbOf("a:writer").y - 11;
+  LEADS.forEach(h => { const m = nodeOf("a:" + h); HANDOFFS[h].forEach(c => { const o = orbOf("a:" + c), s = Math.sign(o.cx - m.cx) || 1;
+    path(Math.abs(o.cx - m.cx) < 2 ? `M${m.cx},${m.b + 1} V${o.y}` : `M${m.cx},${m.b + 1} V${yb - R} Q${m.cx},${yb} ${m.cx + s * R},${yb} H${o.cx - s * R} Q${o.cx},${yb} ${o.cx},${yb + R} V${o.y}`, `a:${h}>a:${c}`); }); });
+  // The team rail (y = yb) carries every agent's links: tools leave it down one lane into the side of the Tools label,
+  // context reaches the crafts from the CEO down the free centre channel. These routes show only when lit, so no lit link ever breaks.
+  const team = box(document.getElementById("team"));
+  const des = box(brain.querySelector('[data-id="a:designer"] .lbl')), edl = box(brain.querySelector('[data-id="a:editor"] .lbl'));
+  const LX = Math.max((des.r + edl.x) / 2, tl.r + R + 3);
+  path(`M${LX},${yb} V${tl.cy - R} Q${LX},${tl.cy} ${LX - R},${tl.cy} H${tl.r}`, "out");
+  const optPath = (d, key) => { path(d, key); routes[routes.length - 1].el.classList.add("opt"); };
+  optPath(`M${cx},${ceoB} V${yb - R} Q${cx},${yb} ${cx + R},${yb} H${LX - R} Q${LX},${yb} ${LX},${yb + R}`, "tl:a:ceo");
+  HEADS.forEach(h => { const m = nodeOf("a:" + h), s = Math.sign(LX - m.cx) || 1;
+    optPath(`M${m.cx},${m.b + 1} V${yb - R} Q${m.cx},${yb} ${m.cx + s * R},${yb} H${LX - s * R} Q${LX},${yb} ${LX},${yb + R}`, "tl:a:" + h); });
+  CRAFTS.forEach(c => { const o = orbOf("a:" + c), s = Math.sign(LX - o.cx) || 1;
+    optPath(`M${o.cx},${o.y} V${yb + R} Q${o.cx},${yb} ${o.cx + s * R},${yb} H${LX - s * R} Q${LX},${yb} ${LX},${yb + R}`, "tl:a:" + c);
+    const t = Math.sign(o.cx - cx);
+    optPath(t === 0 ? `M${cx},${ceoB} V${o.y}` : `M${cx},${ceoB} V${yb - R} Q${cx},${yb} ${cx + t * R},${yb} H${o.cx - t * R} Q${o.cx},${yb} ${o.cx},${yb + R} V${o.y}`, "ctx:a:" + c); });
+  TOOLS.forEach((id, n) => { const o = orbOf("t:" + id), x0 = n < 3 ? o.r + 2 : o.x - 2, s = n < 3 ? 1 : -1;
+    path(`M${cx},${tl.b} V${o.cy - R} Q${cx},${o.cy} ${cx - s * R},${o.cy} H${x0}`, "t:" + id); });
+  // the dotted ring around the team, as on desktop
+  const e = document.createElementNS(NS, "ellipse"); e.setAttribute("class", "ring");
+  e.setAttribute("cx", cx); e.setAttribute("cy", team.y + team.h / 2); e.setAttribute("rx", W / 2 - 8); e.setAttribute("ry", team.h / 2 + 18);
+  wl.prepend(e);
+  apply(current);
+}
+
+// Selection: tap (or hover with a mouse) lights an orb's links, as on desktop
+// opens on the CEO, as on desktop
+let current = "a:ceo", pinned = "a:ceo";
+function apply(id) {
+  current = id;
+  const mine = id ? EDGES.filter(([a, b]) => a === id || b === id) : [];
+  const rel = new Set(mine.map(([a, b]) => a === id ? b : a)), keys = new Set();
+  mine.forEach(([a, b]) => {
+    if (a.startsWith("k:")) { keys.add(a); keys.add("in"); keys.add(b === "a:ceo" ? "in" : HEADS.includes(b.slice(2)) ? "a:ceo>" + b : "ctx:" + b); }
+    else if (a.startsWith("t:")) { keys.add(a); keys.add("out"); keys.add("tl:" + b); }
+    else keys.add(a + ">" + b);
+  });
+  brain.classList.toggle("focus", !!id);
+  brain.querySelectorAll(".n").forEach(n => { n.classList.toggle("on", n.dataset.id === id); n.classList.toggle("lit", rel.has(n.dataset.id)); });
+  routes.forEach(r => { const lit = keys.has(r.key); r.el.classList.toggle("lit", lit); if (lit) wl.appendChild(r.el); });
+}
+brain.addEventListener("click", e => {
+  const n = e.target.closest(".n"); const id = n ? n.dataset.id : null;
+  pinned = id && pinned !== id ? id : null; apply(pinned);
+});
+if (matchMedia("(hover: hover)").matches) {
+  brain.addEventListener("mouseover", e => { const n = e.target.closest(".n"); apply(n ? n.dataset.id : pinned); });
+  brain.addEventListener("mouseleave", () => apply(pinned));
+}
+
+// signals flowing along the wires: everywhere at rest, only along the lit links when something is tapped
+const pulses = []; let last = 0;
+function tick(now) {
+  const pool = current ? routes.filter(r => r.el.classList.contains("lit")) : routes.filter(r => !r.el.classList.contains("opt"));
+  if (now - last > (current ? 140 : 200) && pool.length) {
+    last = now; const e = pool[Math.floor(Math.random() * pool.length)];
+    const h = document.createElementNS(NS, "circle"); h.setAttribute("r", 5); h.setAttribute("class", "halo");
+    const d = document.createElementNS(NS, "circle"); d.setAttribute("r", 2); d.setAttribute("class", "pulse");
+    pl.append(h, d); pulses.push({ e, h, d, t0: now, dur: 1200 + Math.random() * 600 });
+  }
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i], f = (now - p.t0) / p.dur;
+    if (f >= 1 || !p.e.el.isConnected) { p.h.remove(); p.d.remove(); pulses.splice(i, 1); continue; }
+    const pt = p.e.el.getPointAtLength(p.e.len * f);
+    const dim = current && !p.e.el.classList.contains("lit") ? .2 : 1;
+    [p.h, p.d].forEach(c => { c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.style.opacity = Math.sin(f * Math.PI) * dim; });
+  }
+  requestAnimationFrame(tick);
+}
+draw(); document.fonts.ready.then(draw); addEventListener("resize", draw);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
+</script>
+</body></html>

@@ -1,0 +1,312 @@
+<title>The AI Brain</title>
+<style>
+/* Inter, self-hosted (same Latin file the main page uses; variable, weights 100-900). No Google request */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Layout: one fixed 1600x980 stage scaled to the screen. The team sits at the centre inside a turning ring; context arcs in from the left, tools from the right; signals travel along the wires. One card at the bottom opens on click. */
+:root {
+  --bg: #0D0D0D;
+  --orb: #101217;
+  --fg: #FFFFFF;
+  --soft: #A3A3A3;
+  --faint: #5C6270;
+  --blue: #2563EB;
+  --blue-hi: #3B82F6;
+  --display: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --body: var(--display);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--fg); height: 100%; }
+body { margin: 0; font-family: var(--display); -webkit-font-smoothing: antialiased; overflow: hidden; }
+@media (max-width: 760px) { body { overflow: auto; } }
+
+.viewport {
+  width: 100%; height: 100%; display: grid; place-items: center; overflow: auto;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 44%, rgba(37,99,235,0.16), rgba(37,99,235,0.04) 55%, transparent 75%),
+    var(--bg);
+}
+.sizer { position: relative; flex: none; }
+.stage { position: absolute; left: 0; top: 0; width: 1600px; height: 980px; transform-origin: 0 0; }
+svg.wires { position: absolute; inset: 0; width: 1600px; height: 980px; overflow: visible; }
+
+/* Header */
+.title { position: absolute; left: 64px; top: 48px; }
+.title h1 { margin: 0; font-weight: 900; font-size: 44px; letter-spacing: -0.03em; line-height: 1; }
+.title h1 span { color: var(--blue-hi); }
+.title p { margin: 10px 0 0; font-size: 17px; color: var(--soft); font-weight: 500; }
+.logo { position: absolute; right: 64px; top: 50px; width: 44px; height: 44px; opacity: .9; }
+
+/* Section labels: glowing pill, gradient edge, a breathing dot and a slow shine (staggered, one at a time). Same as the phone version */
+.sec { position: absolute; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .6em; overflow: hidden; font-size: 16px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #fff; white-space: nowrap; line-height: 1; padding: .62em 1em .62em .9em; border-radius: 999px;
+  background: linear-gradient(180deg, #16244A, #0E1730) padding-box, linear-gradient(90deg, rgba(59,130,246,.35), #60A5FA 50%, rgba(59,130,246,.35)) border-box;
+  border: 1px solid transparent; box-shadow: 0 0 24px rgba(37,99,235,.45), 0 0 2px rgba(96,165,250,.6), inset 0 1px 0 rgba(255,255,255,.08); }
+.sec::before { content: ""; width: .45em; height: .45em; border-radius: 50%; background: #60A5FA; box-shadow: 0 0 8px 1px #3B82F6; animation: sec-blink 2.4s ease-in-out infinite; }
+.sec::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 35%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); animation: sec-shine 9s ease-in-out infinite; }
+.sec.s2::after { animation-delay: 3s; } .sec.s3::after { animation-delay: 6s; }
+.sec.s2::before { animation-delay: .8s; } .sec.s3::before { animation-delay: 1.6s; }
+@keyframes sec-blink { 50% { opacity: .35; box-shadow: 0 0 2px 0 #3B82F6; } }
+@keyframes sec-shine { 0%, 82% { left: -40%; } 100% { left: 120%; } }
+@media (prefers-reduced-motion: reduce) { .sec::before, .sec::after { animation: none; } }
+
+/* Nodes */
+.node {
+  position: absolute;
+  appearance: none; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer;
+  display: flex; align-items: center; gap: 16px;
+}
+.node:focus-visible .orb { outline: 2px solid var(--blue-hi); outline-offset: 4px; }
+.orb {
+  width: var(--d); height: var(--d); border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, #1A1E27, var(--orb) 70%);
+  border: 1px solid rgba(59,130,246,.55); box-shadow: 0 0 18px rgba(37,99,235,.28);
+  transition: border-color .3s, box-shadow .3s, background .3s, opacity .3s;
+}
+.orb { color: #E6E9F0; }
+.node.on .orb { color: #fff; }
+.orb svg { width: calc(var(--d) * .38); height: calc(var(--d) * .38); stroke: #E6E9F0; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.lbl { font-weight: 600; font-size: 19px; letter-spacing: -0.01em; white-space: nowrap; transition: color .3s, opacity .3s; }
+
+.agent { flex-direction: column; gap: 12px; }
+.agent .lbl { font-size: 20px; font-weight: 700; }
+.agent.ceo .orb { box-shadow: 0 0 0 10px rgba(37,99,235,0.06), 0 0 60px rgba(37,99,235,0.35); border-color: rgba(59,130,246,0.6); }
+.agent.ceo .lbl { font-size: 24px; font-weight: 800; }
+.left { flex-direction: row-reverse; }
+.left .lbl { text-align: right; }
+
+/* States */
+.stage.focus .node:not(.lit):not(.on) .orb { opacity: .28; }
+.stage.focus .node:not(.lit):not(.on) .lbl { opacity: .25; }
+.node.lit .orb { border-color: #60A5FA; box-shadow: 0 0 24px rgba(59,130,246,0.55); }
+.node.on .orb { background: var(--blue); border-color: var(--blue-hi); box-shadow: 0 0 0 10px rgba(37,99,235,0.14), 0 0 70px rgba(37,99,235,0.6); }
+.node.on .orb svg { stroke: #fff; }
+.node:hover .lbl { color: #fff; }
+
+path.w { fill: none; stroke: rgba(59,130,246,0.16); stroke-width: 1.2; transition: stroke .35s, stroke-width .35s, opacity .35s; }
+path.w.lit { stroke: rgba(96,165,250,0.95); stroke-width: 2; }
+.stage.focus path.w:not(.lit) { opacity: .35; }
+circle.pulse { fill: #9CC0FF; }
+circle.halo { fill: rgba(59,130,246,0.35); }
+
+.ring { fill: none; stroke: rgba(59,130,246,0.32); stroke-width: 1.2; stroke-dasharray: 2 9; animation: turn 60s linear infinite; }
+@keyframes turn { to { stroke-dashoffset: -440; } }
+
+/* Card */
+.card {
+  position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%);
+  width: 1020px; min-height: 132px; padding: 26px 34px;
+  background: rgba(16,18,23,0.92); border: 1px solid rgba(255,255,255,0.09); border-radius: 4px;
+  display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 40px; align-items: start;
+}
+.card.rest { grid-template-columns: 1fr; place-items: center; min-height: 0; padding: 18px 34px; background: transparent; border-color: transparent; }
+.card .rest-line { font-size: 18px; color: var(--soft); font-weight: 500; }
+.card .rest-line b { color: #fff; font-weight: 600; }
+.card h2 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
+.card .job { margin: 10px 0 0; font-family: var(--body); font-size: 18px; line-height: 1.4; color: #D7DAE0; }
+.card h3 { margin: 4px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-hi); }
+.card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.card li { font-family: var(--body); font-size: 17px; color: #E6E9F0; display: flex; gap: 12px; align-items: center; }
+.card .wk li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-hi); flex: none; }
+.card .open li::before { content: ""; width: 14px; height: 14px; border: 1.5px solid #5A6378; border-radius: 3px; flex: none; }
+.card .solo { grid-column: span 2; }
+.card .solo p { margin: 0; font-family: var(--body); font-size: 18px; line-height: 1.45; color: #D7DAE0; max-width: 52ch; }
+
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } .orb, .lbl, path.w { transition: none; } }
+/* Embedded in the LP: the section heading names it, so no title or logo here */
+.title{display:none}
+/* v2: no card under the visual; stage cropped to the network (y 80-800) */
+.card{display:none}
+</style>
+
+<div class="viewport" id="vp">
+  <div class="sizer" id="sizer">
+    <div class="stage" id="stage">
+      <svg class="wires" id="wires" viewBox="0 0 1600 980" aria-hidden="true">
+        <g id="wireLayer"></g>
+        <ellipse class="ring" cx="800" cy="470" rx="350" ry="300"/>
+        <g id="pulseLayer"></g>
+      </svg>
+
+      <div class="title">
+        <h1>The AI <span>brain</span></h1>
+      </div>
+
+      <div class="sec" style="left:270px; top:100px">Context</div>
+      <div class="sec s2" style="left:800px; top:100px">Agents</div>
+      <div class="sec s3" style="left:1330px; top:100px">Tools</div>
+
+      <div id="nodes"></div>
+      <div class="card rest" id="card"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/ai-brain-map.js"></script>
+<script>
+// I, K, T, A, HEADS, CRAFTS, HANDOFFS live in ai-brain-map.js (shared with the phone page)
+
+// Positions on the 1600x980 stage: [x, y, orb diameter]
+const P = {
+  "a:ceo": [800, 285, 120], "a:marketing": [578, 470, 84], "a:sales": [726, 470, 84], "a:ads": [874, 470, 84], "a:ops": [1022, 470, 84],
+  "a:writer": [652, 640, 70], "a:designer": [800, 640, 70], "a:editor": [948, 640, 70]
+};
+const kIds = Object.keys(K), tIds = Object.keys(T);
+kIds.forEach((id, n) => { const f = n / (kIds.length - 1); P["k:" + id] = [300 + Math.sin(f * Math.PI) * 70, 225 + f * 480, 60]; });
+tIds.forEach((id, n) => { const f = n / (tIds.length - 1); P["t:" + id] = [1300 - Math.sin(f * Math.PI) * 70, 225 + f * 480, 60]; });
+
+const stage = document.getElementById("stage");
+const nodesEl = document.getElementById("nodes");
+const svgI = name => `<svg viewBox="0 0 24 24">${I[name]}</svg>`;
+function addNode(id, data, cls) {
+  const [x, y, d] = P[id];
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "node " + cls; b.dataset.id = id;
+  b.style.left = x + "px"; b.style.top = y + "px";
+  b.innerHTML = `<span class="orb" style="--d:${d}px">${svgI(data.i)}</span><span class="lbl">${data.t}</span>`;
+  b.setAttribute("aria-label", data.t);
+  // centre the orb on the point; the label hangs beside or below it
+  if (cls.includes("agent")) b.style.transform = `translate(-50%, -${d / 2}px)`;
+  else if (cls.includes("left")) b.style.transform = `translate(calc(-100% + ${d / 2}px), -50%)`;
+  else b.style.transform = `translate(-${d / 2}px, -50%)`;
+  nodesEl.appendChild(b);
+}
+kIds.forEach(id => addNode("k:" + id, K[id], "left"));
+tIds.forEach(id => addNode("t:" + id, T[id], "right"));
+Object.keys(A).forEach(id => addNode("a:" + id, A[id], "agent" + (id === "ceo" ? " ceo" : "")));
+
+// Wires
+const NS = "http://www.w3.org/2000/svg";
+const wireLayer = document.getElementById("wireLayer");
+const pulseLayer = document.getElementById("pulseLayer");
+const edges = [];
+function wire(from, to, kind) {
+  const [x1, y1] = P[from], [x2, y2] = P[to];
+  let d;
+  if (kind === "h" || kind === "c") d = `M${x1},${y1} C${x1},${(y1 + y2) / 2 + 20} ${x2},${(y1 + y2) / 2 - 20} ${x2},${y2}`;
+  else {
+    const dir = x2 > x1 ? 1 : -1, span = Math.abs(x2 - x1);
+    d = `M${x1},${y1} C${x1 + dir * span * 0.55},${y1} ${x2 - dir * span * 0.35},${y2} ${x2},${y2}`;
+  }
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", d); p.setAttribute("class", "w");
+  wireLayer.appendChild(p);
+  edges.push({ from, to, kind, el: p, len: p.getTotalLength() });
+}
+Object.entries(A).forEach(([id, a]) => {
+  a.k.forEach(k => wire("k:" + k, "a:" + id, "k"));
+  a.tl.forEach(t => wire("t:" + t, "a:" + id, "t"));
+});
+HEADS.forEach(h => wire("a:ceo", "a:" + h, "h"));
+Object.entries(HANDOFFS).forEach(([h, cs]) => cs.forEach(c => wire("a:" + h, "a:" + c, "c")));
+
+// Selection: hover previews the wiring, click opens the card
+let pinned = null, current = null;
+function related(id) {
+  const s = new Set();
+  if (!id) return s;
+  if (id === "rules") { Object.keys(A).forEach(a => s.add("a:" + a)); return s; }
+  edges.forEach(e => { if (e.from === id) s.add(e.to); if (e.to === id) s.add(e.from); });
+  return s;
+}
+const isLitEdge = (e, id) => id && id !== "rules" && (e.from === id || e.to === id);
+function apply(id) {
+  current = id;
+  const rel = related(id);
+  stage.classList.toggle("focus", !!id);
+  stage.classList.toggle("rules-on", id === "rules");
+  stage.querySelectorAll(".node").forEach(n => {
+    n.classList.toggle("on", n.dataset.id === id);
+    n.classList.toggle("lit", rel.has(n.dataset.id));
+  });
+  edges.forEach(e => {
+    const lit = isLitEdge(e, id);
+    e.el.classList.toggle("lit", lit);
+    if (lit) wireLayer.appendChild(e.el);
+  });
+}
+
+const card = document.getElementById("card");
+function renderCard(id) {
+  if (!id) {
+    card.className = "card rest";
+    card.innerHTML = `<div class="rest-line"><b>Click any part</b> of the brain</div>`;
+    return;
+  }
+  card.className = "card";
+  if (id.startsWith("a:")) {
+    const a = A[id.slice(2)];
+    card.innerHTML = `
+      <div><h2>${a.t}</h2><p class="job">${a.job}</p></div>
+      <div class="wk"><h3>Every week</h3><ul>${a.wk.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div class="open"><h3>Remembers between chats</h3><ul>${a.open.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+  } else if (id === "rules") {
+    card.innerHTML = `<div><h2>Always on</h2><p class="job">Rules every agent follows, every time.</p></div>
+      <div class="solo"><p>Talks like you. Checks facts and never invents a number. Keeps client names and money out of anything shared.</p></div>`;
+  } else {
+    const src = id.startsWith("k:") ? K[id.slice(2)] : T[id.slice(2)];
+    card.innerHTML = `<div><h2>${src.t}</h2></div><div class="solo"><p>${src.d}</p></div>`;
+  }
+}
+function select(id) { pinned = id; apply(id); renderCard(id); }
+
+stage.addEventListener("click", e => {
+  const n = e.target.closest(".node");
+  if (n) return select(pinned === n.dataset.id ? null : n.dataset.id);
+  select(null);
+});
+const canHover = matchMedia("(hover: hover)").matches;
+stage.addEventListener("mouseover", e => {
+  if (!canHover) return;
+  const n = e.target.closest(".node");
+  const next = n ? n.dataset.id : pinned;
+  if (next !== current) apply(next);
+});
+stage.addEventListener("mouseleave", () => { if (current !== pinned) apply(pinned); });
+
+// Signals travelling along the wires
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pulses = [];
+function spawn(e) {
+  const halo = document.createElementNS(NS, "circle"); halo.setAttribute("r", 7); halo.setAttribute("class", "halo");
+  const dot = document.createElementNS(NS, "circle"); dot.setAttribute("r", 2.6); dot.setAttribute("class", "pulse");
+  pulseLayer.append(halo, dot);
+  pulses.push({ e, halo, dot, t0: performance.now(), dur: 1500 + Math.random() * 900 });
+}
+let last = 0;
+function tick(now) {
+  const litEdges = current && current !== "rules" ? edges.filter(e => isLitEdge(e, current)) : null;
+  const every = litEdges ? 140 : 260;
+  if (now - last > every) {
+    last = now;
+    const pool = litEdges && litEdges.length ? litEdges : edges;
+    spawn(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i], f = (now - p.t0) / p.dur;
+    if (f >= 1) { p.halo.remove(); p.dot.remove(); pulses.splice(i, 1); continue; }
+    const pt = p.e.el.getPointAtLength(p.e.len * f);
+    const fade = Math.sin(f * Math.PI);
+    const dim = current && current !== "rules" && !isLitEdge(p.e, current) ? 0.15 : 1;
+    [p.halo, p.dot].forEach(c => { c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.style.opacity = fade * dim; });
+  }
+  requestAnimationFrame(tick);
+}
+if (!reduce) requestAnimationFrame(tick);
+
+// Fit the stage to the screen
+const sizer = document.getElementById("sizer");
+function fit() {
+  const w = innerWidth, h = innerHeight;
+  // crop to the drawing (x 96-1466, y 70-790), not the whole 1600x980 stage, so it fills the frame
+  const VX = 96, VW = 1370, VY = 70, VH = 720;
+  let s = Math.min(w / VW, h / VH);
+  if (w < 760) s = Math.max(s, 0.42);
+  stage.style.transform = `scale(${s}) translate(${-VX}px, ${-VY}px)`;
+  sizer.style.width = VW * s + "px"; sizer.style.height = VH * s + "px"; sizer.style.overflow = "hidden";
+}
+addEventListener("resize", fit); fit();
+renderCard(null);
+
+// LP embed: CEO selected on load (Tati, 7 Dec)
+select("a:ceo");
+</script>
