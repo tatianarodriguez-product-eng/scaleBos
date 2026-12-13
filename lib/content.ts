@@ -330,14 +330,13 @@ export const WHAT_YOU_GET_TABS = [
 ] as const;
 
 // Long system screens that drift through the Operating System tab, CEO first
-// phoneStart = where the big screen opens on phones: the point (share of the image's width, height) that lands at the top left, i.e. where the hub's content starts
 export const SYSTEM_SCREENS = [
-  { id: 'ceo', name: 'CEO', phoneStart: [0.27, 0.2] },
-  { id: 'marketing', name: 'Marketing', phoneStart: [0.28, 0.24] },
-  { id: 'clients', name: 'Clients', phoneStart: [0, 0.17] },
-  { id: 'finance', name: 'Finance', phoneStart: [0.28, 0.245] },
+  { id: 'ceo', name: 'CEO' },
+  { id: 'marketing', name: 'Marketing' },
+  { id: 'clients', name: 'Clients' },
+  { id: 'finance', name: 'Finance' },
 ] as const;
-export const SCREEN_DRAG_HINT = 'Drag to explore';
+export const SCREEN_DRAG_HINT = 'Pinch to zoom';
 
 // Power of both tab (was "Connect the two", then "Your week", until 9 Dec): 3 tap cards (10 Dec, mock v4). Closed = icon + name
 // (lines = how the name breaks on the tile); open = lead + bold (bold = its 2 phone lines, one line on desktop), 3 calendar blocks, hours line. Yellow = the team, green = AI agents,

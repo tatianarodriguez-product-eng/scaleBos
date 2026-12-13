@@ -10,6 +10,8 @@ const DESKTOP = '(min-width: 1024px)';
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Pointer movement before a press counts as a drag, not a tap
 const DRAG_THRESHOLD = 4;
+// Phones: a swipe this long (px) goes to the next or previous screen, whatever its length (13 Dec: short swipes used to snap back)
+const SWIPE_MIN = 40;
 // Touch: wait this long after a drag before drifting again
 const TOUCH_RESUME_MS = 2000;
 
@@ -56,7 +58,7 @@ export function useDriftRow(
     let last = performance.now();
     let hover = false;
     let resumeAt = 0;
-    let drag: { x: number; start: number; id: number; moved: boolean } | null = null;
+    let drag: { x: number; y: number; start: number; from: number; id: number; moved: boolean } | null = null;
     let raf = 0;
     let pausedAt = 0;
     // Phones: when the current hold started, and the slide in progress (from, to, start time, length)
@@ -75,10 +77,16 @@ export function useDriftRow(
 
     const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true; };
     const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = false; };
-    const down = (e: PointerEvent) => { drag = { x: e.clientX, start: pos, id: e.pointerId, moved: false }; };
+    const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY, start: pos, from: nearest(), id: e.pointerId, moved: false }; };
     const move = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      // A mostly vertical swipe is the page scrolling: leave the row where it is
+      if (!drag.moved && Math.abs(dy) > DRAG_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+        drag = null;
+        return;
+      }
       if (!drag.moved && Math.abs(dx) > DRAG_THRESHOLD) {
         drag.moved = true;
         row.setPointerCapture(e.pointerId);
@@ -92,13 +100,18 @@ export function useDriftRow(
     const up = (e: PointerEvent) => {
       if (!drag || e.pointerId !== drag.id) return;
       const tapped = !drag.moved && e.type === 'pointerup';
+      const swiped = e.clientX - drag.x;
+      const from = drag.from;
       drag = null;
       delete row.dataset.dragging;
       const now = performance.now();
       resumeAt = now + (e.pointerType === 'mouse' ? 0 : TOUCH_RESUME_MS);
       if (!desktop.matches && !tapped) {
-        // Snap to the nearest screen; the next step starts after the resume wait
-        const target = pos + (((centreOf(nearest()) - pos + loopWidth() / 2) % loopWidth()) - loopWidth() / 2);
+        // Snap to the next or previous screen in the swipe's direction (the nearest one for a short drag); the next step starts after the resume wait
+        const to = Math.abs(swiped) >= SWIPE_MIN ? (from + (swiped < 0 ? 1 : -1) + items.length) % items.length : nearest();
+        const w = loopWidth();
+        const target = pos + ((((centreOf(to) - pos + w / 2) % w) + w) % w) - w / 2;
+        activate(items[to]);
         slide = { from: pos, to: target, at: now, ms: SNAP_MS };
         holdFrom = resumeAt;
       }
@@ -153,6 +166,9 @@ export function useDriftRow(
           holdFrom = now + STEP_SLIDE_MS;
         }
       }
+      // Phones: neighbours show only while the row moves (at rest their slivers read as cropped lines, his note 10 Dec)
+      if (!desktop.matches && (drag?.moved || slide)) row.dataset.moving = 'true';
+      else delete row.dataset.moving;
       track.style.transform = `translateX(${-pos}px)`;
       raf = requestAnimationFrame(frame);
     };
