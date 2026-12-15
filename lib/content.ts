@@ -333,8 +333,10 @@ export const WHAT_YOU_GET_TABS = [
 export const SYSTEM_SCREENS = [
   { id: 'ceo', name: 'CEO' },
   { id: 'marketing', name: 'Marketing' },
+  { id: 'sales', name: 'Sales' },
   { id: 'clients', name: 'Clients' },
   { id: 'finance', name: 'Finance' },
+  { id: 'team', name: 'Team' },
 ] as const;
 export const SCREEN_DRAG_HINT = 'Pinch to zoom';
 

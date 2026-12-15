@@ -12,7 +12,7 @@ const fullSrc = (id: string) => `/images/what-you-get/full-${id}.jpg`;
 
 // Operating System tab: the long system screens drift right to left. The row's padding (cancelled by a negative margin) leaves room for the hover zoom, so its edges aren't clipped (his note 10 Dec). Phones: one whole screen at a time, never cropped;
 // only the centred one shows at rest (neighbours hidden: their slivers read as cropped lines, his note 10 Dec; they show while the row moves, so a swipe never reveals an empty half, 13 Dec), no glow behind, and only "Tap to open" sits under it (hub name dropped, his note 10 Dec). Hover pauses (mouse), drag scrolls,
-// click / tap / Enter opens the screen big. The list is rendered twice so the drift loops without a jump.
+// click / tap / Enter opens the screen big. The list is rendered twice so the drift loops without a jump. Tablets: the screen is capped at 24rem wide so it fits the frame whole (15 Dec).
 export function ScreenDrift() {
   const rowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function ScreenDrift() {
                 tabIndex={copy === 1 ? -1 : 0}
                 aria-label={`Open the ${screen.name} hub full size`}
                 onClick={(e) => (e.detail === 0 || prefersReducedMotion()) && openScreen(index)}
-                className="group/screen relative aspect-[651/900] w-[calc(100vw-4.5rem)] flex-none max-lg:motion-safe:not-data-active:pointer-events-none max-lg:motion-safe:not-data-active:opacity-0 max-lg:group-data-moving/row:opacity-100! max-lg:group-data-moving/row:duration-0 lg:h-[35.9375rem] lg:w-auto cursor-zoom-in overflow-hidden rounded-xl border-[0.09375rem] border-white/28 bg-slate shadow-screen transition group-hover/row:opacity-50 group-data-dragging/row:opacity-100 hover:z-10 hover:scale-107 hover:border-white/55 hover:opacity-100! hover:shadow-screen-hover group-data-dragging/row:hover:scale-100 duration-300 focus-visible:outline-2 focus-visible:outline-primary-bright"
+                className="group/screen relative aspect-[651/900] w-[min(calc(100vw-4.5rem),24rem)] flex-none max-lg:motion-safe:not-data-active:pointer-events-none max-lg:motion-safe:not-data-active:opacity-0 max-lg:group-data-moving/row:opacity-100! max-lg:group-data-moving/row:duration-0 lg:h-[35.9375rem] lg:w-auto cursor-zoom-in overflow-hidden rounded-xl border-[0.09375rem] border-white/28 bg-slate shadow-screen transition group-hover/row:opacity-50 group-data-dragging/row:opacity-100 hover:z-10 hover:scale-107 hover:border-white/55 hover:opacity-100! hover:shadow-screen-hover group-data-dragging/row:hover:scale-100 duration-300 focus-visible:outline-2 focus-visible:outline-primary-bright"
               >
                 <Image src={longSrc(screen.id)} alt={copy === 1 ? '' : `${screen.name} hub, full page`} fill sizes="(min-width: 1024px) 26rem, 32rem" quality={85} draggable={false} className="object-cover" />
                 <span className="absolute right-2.5 bottom-2.5 flex items-center max-lg:hidden gap-1.5 rounded-full bg-ink/85 px-2.5 py-1.5 text-small font-semibold text-white opacity-0 transition-opacity group-hover/screen:opacity-100">
