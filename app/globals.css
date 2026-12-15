@@ -79,7 +79,7 @@
   --elevation-screen: 0 0 0 0.25rem #FFFFFF0D, 0 0.75rem 1.875rem #00000080;
   --elevation-screen-hover: 0 0 0 0.25rem #FFFFFF14, 0 1.5rem 3.75rem #000000B3;
   --elevation-dark-card: 0 0.75rem 2rem #00000066;
-  --elevation-link-node: 0 0 0 0.375rem var(--ink), 0 0 1.5rem #2563EB99;
+  --elevation-link-node: 0 0 0 0.375rem var(--navy), 0 0 1.5rem #2563EB99;
   --elevation-link-dot: 0 0 0.5rem var(--primary);
   --elevation-tile-hover: 0 0.75rem 2rem #2563EB59;
   --elevation-close: 0 0.25rem 0.75rem #2563EB4D;

@@ -91,11 +91,11 @@ const screens: Record<(typeof numbers)[number]["id"], ReactNode> = {
 
 export default function NumbersSection() {
   return (
-    <section aria-labelledby="numbers-title" className="bg-navy-muted">
+    <section aria-labelledby="numbers-title" className="bg-slate">
       <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24">
         <div className="lg:mx-auto lg:max-w-192 lg:text-center">
-          <p className="text-tag font-bold uppercase text-primary">By the numbers</p>
-          <h2 id="numbers-title" className="text-h2 lg:text-h2-lg font-bold text-foreground mt-3 text-balance lg:mt-4">
+          <p className="text-tag font-bold uppercase text-primary-soft">By the numbers</p>
+          <h2 id="numbers-title" className="text-h2 lg:text-h2-lg font-bold text-white mt-3 text-balance lg:mt-4">
             Different coaching niches,
             <br className="hidden lg:block" /> same outcomes
           </h2>
