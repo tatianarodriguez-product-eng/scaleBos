@@ -12,7 +12,7 @@ export function Hero() {
           <div className="flex flex-col gap-2 lg:gap-0">
             {/* Tag + headline: 12px apart on phones, 24px from lg (the same gap relative to the headline size) */}
             <div className="flex flex-col gap-3 lg:gap-6">
-              <p className="text-small font-semibold text-primary lg:text-body-lg">
+              <p className="text-small font-semibold text-foreground lg:text-body-lg">
                 For fitness, nutrition, & health coaches
               </p>
 
@@ -23,7 +23,7 @@ export function Hero() {
                 Scale past €100k/mo
                 <br />
                 without <em className="text-gradient-chaos italic">operational chaos</em>
-                <br /><span className="xl:whitespace-nowrap">& <span className="text-gradient-blue">save 30+ hours</span> a week</span>
+                <br /><span className="xl:whitespace-nowrap">and <span className="text-gradient-blue">save 30+ hours</span> a week</span>
               </h1>
             </div>
 

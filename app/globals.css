@@ -45,7 +45,7 @@
      body = all running text, buttons, inputs · small = tags, labels, captions.
      Mobile and desktop are separate tokens; components switch with Tailwind's lg: prefix.
      mini is only for the tiny mock screens inside the number cards (illustrations). */
-  --fs-display: clamp(1.25rem, 6.8vw, 2.125rem);
+  --fs-display: clamp(1.25rem, 6.7vw, 2.125rem);
   --fs-display-lg: clamp(2.5rem, 4.0625vw, 3.25rem);
   /* h2 on phones: 24px at 390, so section headings stay under the hero headline (display); 30px from ~490px wide */
   --fs-h2: clamp(1.5rem, 6.15vw, 1.875rem);
