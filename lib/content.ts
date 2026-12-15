@@ -129,6 +129,8 @@ export const BOOKING_CALENDAR_SUBTITLE = {
   default: PICK_A_SLOT,
 } as const;
 
+export const BOOKING_CALENDAR_LOADING = "Loading the calendar...";
+
 export const BOOKING_SUBMIT_ERROR =
   "Something went wrong saving your details. Please try again, or email przemek@scalebos.net.";
 

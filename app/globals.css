@@ -246,6 +246,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps the scrollbar's space when a pop-up locks scrolling, so the page doesn't reflow and jump (Tati's note 15 Dec) */
+  scrollbar-gutter: stable;
 }
 
 body {

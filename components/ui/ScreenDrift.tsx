@@ -91,13 +91,14 @@ function ScreenLightbox({ index, onClose }: { index: number; onClose: () => void
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
+    // Focus moves without scrolling: the small screen is often half off-screen, and a plain focus() jumped the page to it (Tati's note 15 Dec)
+    closeRef.current?.focus({ preventScroll: true });
     const stopPan = window.matchMedia('(max-width: 63.99rem)').matches && scrollRef.current && imageRef.current ? zoomPanOnPhone(scrollRef.current, imageRef.current, dragged) : undefined;
     return () => {
       stopPan?.();
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
-      before?.focus();
+      before?.focus({ preventScroll: true });
     };
   }, [onClose, screen]);
 

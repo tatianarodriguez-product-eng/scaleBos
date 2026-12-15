@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from '@/components/ui/UiIcons';
-import { BOOKING_CALENDAR_SUBTITLE } from '@/lib/content';
-import { isCalendlyBooking, showCalendlyCalendar } from '@/lib/calendly';
+import { BOOKING_CALENDAR_LOADING, BOOKING_CALENDAR_SUBTITLE } from '@/lib/content';
+import { isCalendlyBooking, isCalendlyShown, showCalendlyCalendar } from '@/lib/calendly';
 import { markLeadBooked } from '@/lib/lead-api';
 import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
 
@@ -12,13 +12,21 @@ import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
 export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
+  // The lead whose calendar is on screen: until it matches `lead`, a loader covers the empty space (Tati's note 15 Dec)
+  const [shownFor, setShownFor] = useState<SavedLead | null>(null);
+  const isLoading = lead !== null && shownFor !== lead;
 
   // Open the pop-up and draw the calendar, prefilled with the lead's name and email
   useEffect(() => {
     if (!lead || !calendarRef.current) return;
     dialogRef.current?.showModal();
-    // Calendly blocked or offline: the "Open it in a new tab" link below still works
-    showCalendlyCalendar(calendarRef.current, { name: lead.name, email: lead.email }, lead.utm).catch(() => {});
+    // Calendly blocked or offline: hide the loader, the "Open it in a new tab" link below still works
+    showCalendlyCalendar(calendarRef.current, { name: lead.name, email: lead.email }, lead.utm).catch(() => setShownFor(lead));
+    const onMessage = (event: MessageEvent) => {
+      if (isCalendlyShown(event)) setShownFor(lead);
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, [lead]);
 
   // Calendly tells the page when a time is booked: mark the lead as Booked in Notion
@@ -53,7 +61,15 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
           {lead?.id ? BOOKING_CALENDAR_SUBTITLE.saved : BOOKING_CALENDAR_SUBTITLE.default}
         </p>
 
-        <div ref={calendarRef} className="relative w-full min-h-0 flex-1 overflow-hidden rounded-xl" />
+        <div className="relative w-full min-h-0 flex-1">
+          <div ref={calendarRef} className="relative h-full overflow-hidden rounded-xl" />
+          {isLoading && (
+            <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl bg-card text-muted">
+              <span className="size-8 animate-spin rounded-full border-2 border-primary-soft border-t-primary" />
+              {BOOKING_CALENDAR_LOADING}
+            </div>
+          )}
+        </div>
         <Link href={CALENDLY_URL} target="_blank" rel="noopener" className="mt-3 text-small text-muted underline hover:text-foreground">
           Calendar not loading? Open it in a new tab
         </Link>

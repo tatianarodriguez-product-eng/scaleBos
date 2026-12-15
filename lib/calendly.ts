@@ -63,6 +63,11 @@ export async function showCalendlyCalendar(
   calendly.initInlineWidget({ url: CALENDLY_EMBED_URL, parentElement: container, prefill, utm: toCalendlyUtm(utm) });
 }
 
+// True when a window message is Calendly saying the calendar is on screen
+export function isCalendlyShown(event: MessageEvent): boolean {
+  return event.origin === CALENDLY_ORIGIN && event.data?.event === 'calendly.event_type_viewed';
+}
+
 // True when a window message is Calendly saying a time was booked
 export function isCalendlyBooking(event: MessageEvent): boolean {
   return event.origin === CALENDLY_ORIGIN && event.data?.event === 'calendly.event_scheduled';

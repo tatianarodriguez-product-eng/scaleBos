@@ -14,6 +14,8 @@ const DRAG_THRESHOLD = 4;
 const SWIPE_MIN = 40;
 // Touch: wait this long after a drag before drifting again
 const TOUCH_RESUME_MS = 2000;
+// Start loading every screen when the row is this close to the screen
+const PRELOAD_MARGIN = '100% 0px';
 
 // The drift (and its tap handling) is off for visitors who prefer reduced motion
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +40,14 @@ export function useDriftRow(
     if (!row || !track || prefersReducedMotion()) return;
 
     const items = Array.from(track.children) as HTMLElement[];
+    // Lazy images only load as each screen slides into view, so screens (worst: the CEO copy after the last screen)
+    // arrived as empty cards on phones. Load them all once the row comes near the screen (his note 15 Dec).
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      track.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+      preload.disconnect();
+    }, { rootMargin: PRELOAD_MARGIN });
+    preload.observe(row);
     const loopWidth = () => items[items.length / 2].offsetLeft - items[0].offsetLeft;
     const step = () => items[1].offsetLeft - items[0].offsetLeft;
     const speed = () => step() / SECONDS_PER_SCREEN;
@@ -151,6 +161,8 @@ export function useDriftRow(
         if (t === 1) {
           slide = null;
           wrap();
+          // The wrap can swap the second copy of a screen for the first: mark the one now in view, or it fades out for a moment (his note 15 Dec)
+          activate(items[nearest()]);
           holdFrom = Math.max(now, holdFrom);
         }
       } else if (now >= resumeAt && now >= holdFrom) {
@@ -181,6 +193,7 @@ export function useDriftRow(
     row.addEventListener('pointercancel', up);
     raf = requestAnimationFrame(frame);
     return () => {
+      preload.disconnect();
       cancelAnimationFrame(raf);
       activate(null);
       row.removeEventListener('pointerenter', enter);
