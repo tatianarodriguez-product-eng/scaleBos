@@ -75,7 +75,7 @@ export function WhatYouGetTabs() {
         role="tabpanel"
         id="wyg-panel"
         aria-labelledby={`wyg-tab-${active}`}
-        className="mx-auto mt-6 w-full animate-panel-in overflow-hidden rounded-2xl border-2 border-primary bg-navy text-left shadow-stage motion-reduce:animate-none content-center max-lg:min-h-[40.3125rem] min-[22.5rem]:max-lg:h-[40.3125rem] lg:mt-10 lg:h-[42.1875rem] lg:max-w-[68.75rem]"
+        className="mx-auto mt-6 w-full animate-panel-in overflow-hidden rounded-2xl border border-frame-edge bg-navy text-left shadow-stage motion-reduce:animate-none content-center max-lg:min-h-[40.3125rem] min-[22.5rem]:max-lg:h-[40.3125rem] lg:mt-10 lg:h-[42.1875rem] lg:max-w-[68.75rem]"
       >
         <Panel />
       </div>

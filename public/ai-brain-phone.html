@@ -6,26 +6,27 @@
    (CEO to the four heads, Marketing, Sales and Ads to the crafts). Signals flow top to bottom. Every agent meets the team rail; one lane takes it to Tools.
    Tap an orb (hover with a mouse) to light its links, as on desktop. */
 @font-face { font-family: "Inter"; src: url("/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root { --bg:#131B2E; --orb:#1A2440; --blue:#2563EB; --blue-hi:#3B82F6; --blue-lt:#60A5FA; --fg:#fff; }
+:root { --bg:#131B2E; --orb:#0A0E18; --blue:#2563EB; --blue-hi:#3B82F6; --blue-lt:#60A5FA; --fg:#fff; }
 * { box-sizing:border-box; }
 html, body { margin:0; overflow:hidden; background:var(--bg); color:var(--fg); font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
 .brain { position:relative; width:100%; padding:12px 10px; display:flex; flex-direction:column; align-items:center;
   background: radial-gradient(ellipse 70% 30% at 50% 50%, rgba(37,99,235,.18), rgba(37,99,235,.04) 60%, transparent 80%), var(--bg); }
 svg.wires { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
-path.w { fill:none; stroke:rgba(59,130,246,.55); stroke-width:1.5; stroke-linecap:round; transition:stroke .3s, stroke-width .3s, opacity .3s; }
+path.w { fill:none; stroke:rgba(255,255,255,.16); stroke-width:1.5; stroke-linecap:round; transition:stroke .3s, stroke-width .3s, opacity .3s; }
 .focus path.w { opacity:.35; }
+path.w.lit { stroke:rgba(59,130,246,.55); }
 .focus path.w.lit { opacity:1; stroke:rgba(96,165,250,.95); stroke-width:2; }
 /* an agent's own route to the team rail: drawn only while it is lit, so the resting map stays calm */
 path.w.opt, .focus path.w.opt:not(.lit) { opacity:0; }
-ellipse.ring { fill:none; stroke:rgba(59,130,246,.32); stroke-width:1.2; stroke-dasharray:2 7; animation:turn 60s linear infinite; }
+ellipse.ring { fill:none; stroke:rgba(255,255,255,.12); stroke-width:1.2; stroke-dasharray:2 7; animation:turn 60s linear infinite; }
 @keyframes turn { to { stroke-dashoffset:-360; } }
 circle.pulse { fill:#9CC0FF; } circle.halo { fill:rgba(59,130,246,.35); }
 
 /* Section labels: small and quiet (his note 10 Dec: the glowing pills were too big). A dark chip so the wires stop at it,
    a thin edge, a small live dot; no glow, no shine. */
 .sec { position:relative; z-index:3; display:inline-flex; align-items:center; gap:6px;
-  font-size:10px; font-weight:700; letter-spacing:.18em; line-height:1; color:#A9C1EE; padding:6px 10px 6px 9px; border-radius:99px;
-  background:#0E1730; border:1px solid rgba(96,165,250,.28); }
+  font-size:10px; font-weight:700; letter-spacing:.18em; line-height:1; color:#C9CFDA; padding:6px 10px 6px 9px; border-radius:99px;
+  background:#0A0E18; border:1px solid rgba(255,255,255,.14); }
 .sec::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--blue-lt); animation:blink 2.4s ease-in-out infinite; }
 #s-ag::before { animation-delay:.8s; } #s-tl::before { animation-delay:1.6s; }
 @keyframes blink { 50% { opacity:.35; } }
@@ -39,7 +40,7 @@ circle.pulse { fill:#9CC0FF; } circle.halo { fill:rgba(59,130,246,.35); }
   display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; }
 .n:focus-visible .orb { outline:2px solid var(--blue-hi); outline-offset:3px; }
 .orb { width:var(--d); height:var(--d); border-radius:50%; display:grid; place-items:center; flex:none;
-  background:radial-gradient(circle at 50% 35%, #24314F, var(--orb) 70%); border:1px solid rgba(59,130,246,.55); box-shadow:0 0 18px rgba(37,99,235,.28);
+  background:radial-gradient(circle at 50% 35%, #161B27, var(--orb) 70%); border:1px solid rgba(255,255,255,.12);
   transition:opacity .3s, background .3s, border-color .3s, box-shadow .3s; }
 .orb svg { width:42%; height:42%; stroke:#E6E9F0; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round; transition:stroke .3s; }
 .lbl { font-size:12px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; line-height:1.15; transition:opacity .3s; text-shadow:0 0 6px var(--bg), 0 0 10px var(--bg); }

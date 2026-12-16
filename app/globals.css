@@ -16,6 +16,7 @@
   --indigo-soft: #C7D2FE;
   --navy: #131B2E;
   --navy-muted: #F2F3FF;
+  --frame-edge: #FFFFFF1A;
   --slate: #283044;
   --danger: #BA1A1A;
   --danger-soft: #FFDAD6;
@@ -112,6 +113,7 @@
   --color-indigo-soft: var(--indigo-soft);
   --color-navy: var(--navy);
   --color-navy-muted: var(--navy-muted);
+  --color-frame-edge: var(--frame-edge);
   --color-slate: var(--slate);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
