@@ -12,7 +12,7 @@ export function Hero() {
           <div className="flex flex-col gap-2 lg:gap-0">
             {/* Tag + headline: 12px apart on phones, 24px from lg (the same gap relative to the headline size) */}
             <div className="flex flex-col gap-3 lg:gap-6">
-              <p className="text-small font-semibold text-foreground lg:text-body-lg">
+              <p className="text-tag font-bold uppercase text-primary">
                 For fitness, nutrition, & health coaches
               </p>
 
@@ -34,7 +34,7 @@ export function Hero() {
             {/* Button + how the free audit works. Side by side from xl (1280px), stacked below that */}
             <div className="mt-2 flex flex-col gap-5 lg:mt-10 xl:flex-row xl:items-center xl:gap-4.5">
               <AuditButton className="self-start xl:shrink-0 xl:self-center" />
-              <ol className="flex flex-col gap-2.5 xl:border-l-2 xl:border-primary-soft xl:pl-4.5">
+              {/* <ol className="flex flex-col gap-2.5 xl:border-l-2 xl:border-primary-soft xl:pl-4.5">
                 {AUDIT_STEPS.map((step, i) => (
                   <li key={step} className="flex items-center gap-2.5 text-body leading-5.5 text-foreground lg:text-body-lg xl:whitespace-nowrap">
                     <span className="flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-small font-bold text-primary" aria-hidden="true">
@@ -43,7 +43,7 @@ export function Hero() {
                     {step}
                   </li>
                 ))}
-              </ol>
+              </ol> */}
             </div>
           </div>
 
