@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { AuditButton } from "@/components/ui/AuditButton";
-import { AUDIT_STEPS } from "@/lib/content";
 
 export function Hero() {
   return (
