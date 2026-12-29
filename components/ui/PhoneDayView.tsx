@@ -78,7 +78,7 @@ export function PhoneDayView({
         {hours.map((hour) => (
           <div key={hour} className="contents">
             <span
-              className="col-start-1 whitespace-nowrap pr-1.5 pt-0.5 text-right text-mini leading-none text-subtle tabular-nums"
+              className="col-start-1 whitespace-nowrap pr-1.5 pt-0.5 text-right text-mini leading-none text-muted tabular-nums"
               style={{ gridRow: row(hour) }}
             >
               {hourLabel(hour)}
