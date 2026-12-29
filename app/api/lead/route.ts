@@ -6,6 +6,7 @@ import { EMAIL_PATTERN, FULL_NAME_PATTERN, HANDLE_PATTERN, NOTION_PAGE_ID_PATTER
 // Environment variables, set in Netlify (or in .env.local to run locally, never committed):
 // NOTION_TOKEN (the Notion key) and NOTION_LEADS_DB_ID (the Leads CRM database). Neither lives in the code.
 const NOTION_VERSION = '2022-06-28';
+const NOTION_TIMEOUT_MS = 5000; // a slow Notion never keeps the visitor waiting: the calendar opens anyway
 
 const URL_SCHEME_PATTERN = /^https?:\/\//i; // starts with http:// or https://
 const LEADING_AT_PATTERN = /^@/;
@@ -74,6 +75,7 @@ async function notion(path: string, method: 'GET' | 'POST' | 'PATCH', body?: unk
     },
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: 'no-store',
+    signal: AbortSignal.timeout(NOTION_TIMEOUT_MS),
   });
   if (!res.ok) throw new NotionError(res.status, await res.text());
   return res.json();
