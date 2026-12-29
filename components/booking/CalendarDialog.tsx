@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from '@/components/ui/UiIcons';
 import { BOOKING_CALENDAR_LOADING, BOOKING_CALENDAR_SUBTITLE } from '@/lib/content';
-import { isCalendlyBooking, isCalendlyShown, showCalendlyCalendar } from '@/lib/calendly';
+import { isCalendlyBooking, isCalendlyShown, openCalendlyTab, showCalendlyCalendar } from '@/lib/calendly';
 import { markLeadBooked } from '@/lib/lead-api';
 import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
 import { BOOKING_SCHEDULED_EVENT } from '@/lib/tracking';
@@ -71,7 +71,18 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
             </div>
           )}
         </div>
-        <Link href={CALENDLY_URL} target="_blank" rel="noopener" className="mt-3 text-small text-muted underline hover:text-foreground">
+        {/* The href stays plain: analytics tools record link addresses, so the name and email are only added on click */}
+        <Link
+          href={CALENDLY_URL}
+          target="_blank"
+          rel="noopener"
+          onClick={(event) => {
+            if (!lead) return;
+            event.preventDefault();
+            openCalendlyTab(lead);
+          }}
+          className="mt-3 text-small text-muted underline hover:text-foreground"
+        >
           Calendar not loading? Open it in a new tab
         </Link>
       </div>

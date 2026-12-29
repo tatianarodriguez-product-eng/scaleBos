@@ -1,4 +1,4 @@
-import { CALENDLY_URL, UTM_KEYS, type UtmParams } from '@/lib/leads';
+import { CALENDLY_URL, UTM_KEYS, type SavedLead, type UtmParams } from '@/lib/leads';
 
 // Minimal typing for Calendly's embed script (assets.calendly.com)
 interface CalendlyApi {
@@ -61,6 +61,16 @@ export async function showCalendlyCalendar(
   const calendly = await loadCalendly();
   container.replaceChildren();
   calendly.initInlineWidget({ url: CALENDLY_EMBED_URL, parentElement: container, prefill, utm: toCalendlyUtm(utm) });
+}
+
+// Opens the calendar on calendly.com in a new tab, with the lead's name, email and UTM tags already filled in
+export function openCalendlyTab({ name, email, utm }: SavedLead): void {
+  const utmTags = UTM_KEYS.map((key) => [key, utm[key]]);
+  const query = [['name', name], ['email', email], ...utmTags]
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`) // spaces as %20: a "+" could end up in the name
+    .join('&');
+  window.open(`${CALENDLY_URL}?${query}`, '_blank', 'noopener');
 }
 
 // True when a window message is Calendly saying the calendar is on screen
