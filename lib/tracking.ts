@@ -1,10 +1,10 @@
 // Meta Pixel, Google Analytics 4 and Microsoft Clarity. Nothing here loads before the visitor accepts cookies.
-// These IDs are public: every visitor's browser receives them. They are not secrets.
 import { getConsent, onConsentGranted, onConsentWithdrawnElsewhere } from '@/lib/consent';
 
-const META_PIXEL_ID = '4424744834416174';
-const GA4_ID = 'G-300PQYMR8L';
-const CLARITY_ID = 'zelf1ycqz9';
+// Set in Netlify. NEXT_PUBLIC_ because the browser needs them to load each tool; a tool without its ID stays off
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 
 // Only the live site is measured: local copies and Netlify previews would pollute the numbers
 const LIVE_HOSTS = ['scalebos.net', 'www.scalebos.net'];
@@ -39,6 +39,7 @@ function loadScript(src: string) {
 
 // Each tool gets a small queue first, so calls made before its script arrives are kept
 function loadMetaPixel() {
+  if (!META_PIXEL_ID) return;
   const fbq = ((...args: unknown[]) => {
     if (fbq.callMethod) fbq.callMethod(...args);
     else fbq.queue.push(args);
@@ -55,6 +56,7 @@ function loadMetaPixel() {
 }
 
 function loadAnalytics() {
+  if (!GA4_ID) return;
   const dataLayer: unknown[] = (window.dataLayer ??= []);
   // Google only reads `arguments` objects from this queue, not plain arrays
   const gtag: Queue = function () {
@@ -75,6 +77,7 @@ function loadAnalytics() {
 }
 
 function loadClarity() {
+  if (!CLARITY_ID) return;
   const clarity = ((...args: unknown[]) => {
     clarity.q.push(args);
   }) as Clarity;
