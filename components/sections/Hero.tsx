@@ -11,7 +11,7 @@ export function Hero() {
           <div className="flex flex-col gap-2 lg:gap-0">
             {/* Tag + headline: 12px apart on phones, 24px from lg (the same gap relative to the headline size) */}
             <div className="flex flex-col gap-3 lg:gap-6">
-              <p className="text-tag font-bold uppercase text-primary">
+              <p className="text-tag font-bold uppercase text-primary max-sm:text-mini max-sm:tracking-wider">
                 For fitness, nutrition, & health coaches
               </p>
 
