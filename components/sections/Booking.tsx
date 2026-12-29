@@ -16,7 +16,7 @@ export default function BookingSection() {
 
         {/* Left: what the call is. lg:pt-10 = the form card padding, so "What to do next" lines up with "Full name" */}
         <div className="text-white lg:pt-10">
-          <p className="text-tag font-bold uppercase text-primary-soft">What to do next</p>
+          <p className="text-tag font-bold uppercase text-white">What to do next</p>
           <h2 className="text-h2 lg:text-h2-lg font-bold text-pretty mt-3 text-white lg:mt-4">
             Ready to scale past €100k/mo<br className="hidden xl:block" /> while actually working less?
           </h2>

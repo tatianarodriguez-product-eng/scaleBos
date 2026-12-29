@@ -218,7 +218,7 @@ export function WeekCalendar({
           {hours.map((hour) => (
             <div key={hour} className="contents">
               <span
-                className="sticky left-0 z-20 col-start-1 bg-card whitespace-nowrap pr-2 pt-1 text-right text-small leading-none text-subtle tabular-nums"
+                className="sticky left-0 z-20 col-start-1 bg-card whitespace-nowrap pr-2 pt-1 text-right text-small leading-none text-muted tabular-nums"
                 style={{ gridRow: row(hour) }}
               >
                 {hourLabel(hour)}
