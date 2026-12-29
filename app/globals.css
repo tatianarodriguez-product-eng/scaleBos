@@ -190,7 +190,21 @@
   --shadow-tile-hover: var(--elevation-tile-hover);
   --shadow-close: var(--elevation-close);
 
-  /* How to fix colour key: the click icons glide in and tap, one smooth loop, always on */
+  /* How to fix colour key: the icon clicks and, at that moment (20%), a ring leaves the button. Same length on both. */
+  --animate-key-tap: key-tap 2.1s ease-in-out infinite;
+  @keyframes key-tap {
+    0%, 36%, 100% { transform: none; }
+    10% { transform: translate(0.125rem, 0.125rem) scale(1.08); }
+    20% { transform: translate(-0.1875rem, -0.1875rem) scale(0.82); }
+  }
+  --animate-key-ring: key-ring 2.1s ease-out infinite;
+  @keyframes key-ring {
+    0%, 20% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--key-ring) 50%, transparent); }
+    40% { box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--key-ring) 28%, transparent); }
+    76%, 100% { box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--key-ring) 0%, transparent); }
+  }
+
+  /* "Show all": its click icon glides in and taps, one smooth loop, always on */
   --animate-click-nudge: click-nudge 2.4s ease-in-out infinite;
   @keyframes click-nudge {
     0%, 100% { transform: translate(0, 0) scale(1); }

@@ -13,6 +13,16 @@ const PILL_TONES: Partial<Record<CalendarTone, string>> = {
   green: 'border-success bg-success-soft',
 };
 
+// The ring that leaves a key button when its icon clicks, in the button's own colour (read by the key-ring keyframes).
+const RING_TONES: Partial<Record<CalendarTone, string>> = {
+  blue: '[--key-ring:var(--primary)]',
+  yellow: '[--key-ring:var(--warning)]',
+  green: '[--key-ring:var(--success)]',
+};
+
+// Each key button starts this long after the one before it: a third of the 2.1s loop, so the beat stays even.
+const KEY_STAGGER_SECONDS = 0.7;
+
 // The thick bottom border makes every key button look pressable; a picked pill sinks into it (11 Dec, his option E).
 // The two bottom widths never sit on one button together, so the picked one really drops to the thin edge.
 const PILL_BASE = 'border-2 motion-safe:transition-all';
@@ -48,9 +58,11 @@ type ColourKeyCalendarProps = {
 
 // The week shows all its colours first. Clicking a colour keeps only that colour in the week;
 // clicking it again, "Show all", a click anywhere that isn't a key button or the calendar card, or Esc brings the whole week back.
-// The click icons nudge in a stagger so the buttons read as clickable (black on the colour pills, white on Show all).
+// Until the first pick, each key's icon clicks and a soft ring leaves the button at that moment, one key after the other,
+// so the buttons read as clickable. The icon on "Show all" keeps its own gentle nudge.
 export function ColourKeyCalendar({ colourKey, showAllLabel, calendar }: ColourKeyCalendarProps) {
   const [picked, setPicked] = useState<CalendarTone | null>(null);
+  const [hasPicked, setHasPicked] = useState(false);
   const keyAreaRef = useRef<HTMLDivElement>(null);
   const calendarRef = useRef<HTMLDivElement>(null);
   const showAllRef = useRef<HTMLButtonElement>(null);
@@ -79,11 +91,6 @@ export function ColourKeyCalendar({ colourKey, showAllLabel, calendar }: ColourK
     };
   }, [picked]);
 
-  const nudge = (i: number) => ({
-    className: 'block shrink-0 motion-safe:animate-click-nudge',
-    style: { animationDelay: `${i * 0.2}s` },
-  });
-
   const showAll = () => {
     setPicked(null);
     focusFirstKey(keyAreaRef.current);
@@ -92,6 +99,8 @@ export function ColourKeyCalendar({ colourKey, showAllLabel, calendar }: ColourK
   const keyButtons = (size: keyof typeof KEY_SIZES) =>
     colourKey.map(({ tone, text, shortText }, i) => {
       const out = picked !== null && picked !== tone;
+      // The button and its icon share one delay, so the ring always starts on the click
+      const hintDelay = { animationDelay: `${i * KEY_STAGGER_SECONDS}s` };
       return (
         <button
           key={tone}
@@ -99,10 +108,12 @@ export function ColourKeyCalendar({ colourKey, showAllLabel, calendar }: ColourK
           aria-pressed={picked === tone}
           onClick={() => {
             setPicked(picked === tone ? null : tone);
+            setHasPicked(true);
           }}
-          className={`flex cursor-pointer items-center font-semibold hover:brightness-97 ${PILL_BASE} motion-safe:duration-200 ${KEY_SIZES[size]} ${picked === tone ? PRESSED : RAISED} ${out ? 'border-border bg-card text-subtle' : `text-foreground ${PILL_TONES[tone]}`}`}
+          style={hintDelay}
+          className={`flex cursor-pointer items-center font-semibold hover:brightness-97 ${PILL_BASE} motion-safe:duration-200 ${KEY_SIZES[size]} ${picked === tone ? PRESSED : RAISED} ${out ? 'border-border bg-card text-subtle' : `text-foreground ${PILL_TONES[tone]}`} ${hasPicked ? '' : `motion-safe:animate-key-ring ${RING_TONES[tone]}`}`}
         >
-          <span {...nudge(i)}>
+          <span className={`block shrink-0 ${hasPicked ? '' : 'motion-safe:animate-key-tap'}`} style={hintDelay}>
             <ClickIcon className={`${ICON_SIZE} ${out ? 'text-subtle' : 'text-foreground'}`} />
           </span>
           {size === 'phone' ? shortText : text}
@@ -120,7 +131,7 @@ export function ColourKeyCalendar({ colourKey, showAllLabel, calendar }: ColourK
       tabIndex={picked ? 0 : -1}
       className={`flex shrink-0 cursor-pointer items-center border-foreground bg-foreground font-semibold text-card shadow-card hover:bg-muted motion-safe:duration-300 ${PILL_BASE} ${RAISED} ${SHOW_ALL_SIZE} ${picked ? '' : 'pointer-events-none scale-90 opacity-0'}`}
     >
-      <span {...nudge(colourKey.length)}>
+      <span className="block shrink-0 motion-safe:animate-click-nudge">
         <ClickIcon className={ICON_SIZE} />
       </span>
       {showAllLabel}
