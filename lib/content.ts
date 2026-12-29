@@ -102,15 +102,15 @@ export const BOOKING_FORM_OPTIONS = {
   ],
   revenues: [
     { value: "under10k", label: "Under €10k/mo" },
-    { value: "10k-25k", label: "€10k - €25k/mo" },
-    { value: "25k-50k", label: "€25k - €50k/mo" },
-    { value: "50k-100k", label: "€50k - €100k/mo" },
+    { value: "10k-25k", label: "€10k–€25k/mo" },
+    { value: "25k-50k", label: "€25k–€50k/mo" },
+    { value: "50k-100k", label: "€50k–€100k/mo" },
     { value: "over100k", label: "Over €100k/mo" }
   ],
   teamSizes: [
     { value: "solo", label: "Just me" },
-    { value: "2-5", label: "2 - 5 members" },
-    { value: "6-15", label: "6 - 15 members" },
+    { value: "2-5", label: "2–5 members" },
+    { value: "6-15", label: "6–15 members" },
     { value: "16+", label: "16+ members" }
   ]
 };
@@ -130,6 +130,9 @@ export const BOOKING_CALENDAR_SUBTITLE = {
 } as const;
 
 export const BOOKING_CALENDAR_LOADING = "Loading the calendar...";
+
+// Under the form button, so the calendar step doesn't come as a surprise
+export const BOOKING_NEXT_STEP = "Next, you'll pick a time for your call.";
 
 export const BOOKING_SUBMIT_ERROR =
   "Something went wrong saving your details. Please try again, or email przemek@scalebos.net.";
@@ -193,10 +196,10 @@ export const faqData: FaqItem[] = [
 ] as const;
 // "By the numbers" section (between Is this for you? and About me). Number in blue + rest of the heading, then one line.
 export const numbers = [
-  { id: "money", value: "€80k+", label: "saved per year", line: "On average, that's the assistant, VAs and specialists you don't hire, plus apps you cancel." },
+  { id: "money", value: "€80k+", label: "saved per year", line: "On average, that's the assistant, VAs, and specialists you don't hire, plus apps you cancel." },
   { id: "time", value: "120h+", label: "saved per month", line: "On average, 30 hours a week, as your team works independently and AI removes the manual work." },
   { id: "retention", value: "90%", label: "client retention rate", line: "On average, 9 in 10 coaching clients stay, with every check-in and renewal date tracked." },
-  { id: "tools", value: "5+ tools", label: "replaced", line: "On average, your separate apps for clients, sales and content move into one workspace." },
+  { id: "tools", value: "5+ tools", label: "replaced", line: "On average, your separate apps for clients, sales, and content move into one workspace." },
 ] as const;
 
 // Back of the 90% card: every renewal date tracked; a renewal still ahead means a check-in is due.
@@ -277,8 +280,8 @@ const AD_WEEK_EVENTS = [
 // Calendar 1, "The real problem": the week before the sort, every block the same colour.
 export const COACH_WEEK = {
   ...AD_WEEK,
-  title: "Coach’s calendar at €40k/mo",
-  summary: "Monday to Friday booked from 7 am to 7 pm, plus Saturday: client calls, check-ins, sales calls, admin, team questions and content, all done by the coach.",
+  title: "Coach's calendar at €40k/mo",
+  summary: "Monday to Friday booked from 7 am to 7 pm, plus Saturday: client calls, check-ins, sales calls, admin, team questions, and content, all done by the coach.",
   events: AD_WEEK_EVENTS,
   showTones: false,
   // Phones show one day at a time (10 Dec, Przemek's pick of the phone mock-ups)
@@ -289,7 +292,7 @@ export const COACH_WEEK = {
 export const SORTED_WEEK = {
   ...AD_WEEK,
   title: "Only 10 hours really need you",
-  summary: "The same 65-hour week sorted by colour: 10 hours only the coach should do, 35 hours the team should do, and 20 hours AI should do on its own.",
+  summary: "The same 65-hour week sorted by color: 10 hours only the coach should do, 35 hours the team should do, and 20 hours AI should do on its own.",
   events: AD_WEEK_EVENTS,
   // Phones: one day at a time like calendar 1, the colour buttons sit inside the card (10 Dec, his option E)
   phoneDayHint: "Tap a day or a color",
@@ -300,8 +303,8 @@ export const SORTED_WEEK = {
 // Its payoff line was: "6 hours a day instead of 12, and 3 times the hours on growth."
 export const GROWTH_WEEK = {
   ...AD_WEEK,
-  title: "A €100k/mo coach’s calendar",
-  summary: "Monday to Friday from 9 am to 3 pm, 30 hours in total, all on work only the coach can do: filming, a new program and its launch, a masterclass, partnerships, the numbers and leading the team.",
+  title: "A €100k/mo coach's calendar",
+  summary: "Monday to Friday from 9 am to 3 pm, 30 hours in total, all on work only the coach can do: filming, a new program and its launch, a masterclass, partnerships, the numbers, and leading the team.",
   events: [
     [0, 9, 1, "Sales team meeting", "blue"], [0, 10, 3, "Filming reels", "blue"], [0, 13, 2, "Closing big deal", "blue"],
     [1, 9, 1, "VIP client call", "blue"], [1, 10, 2, "YouTube video", "blue"], [1, 12, 1, "Head coach 1:1", "blue"],

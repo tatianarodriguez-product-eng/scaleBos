@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { ArrowRightIcon } from '@/components/ui/UiIcons';
-import { BOOKING_FORM_OPTIONS, BOOKING_SUBMIT_ERROR } from '@/lib/content';
+import { BOOKING_FORM_OPTIONS, BOOKING_NEXT_STEP, BOOKING_SUBMIT_ERROR } from '@/lib/content';
 import { submitLead } from '@/lib/lead-api';
 import { EMPTY_LEAD, validateLead, validateLeadField, type LeadField, type LeadFormErrors } from '@/lib/lead-form';
 import type { LeadDetails, SavedLead, UtmParams } from '@/lib/leads';
@@ -81,7 +81,11 @@ export function BookingForm({ onLeadSaved }: { onLeadSaved: (lead: SavedLead) =>
         {isSubmitting ? 'Sending details...' : 'Book your free system audit'}
         {!isSubmitting && <ArrowRightIcon className="h-4 w-4" />}
       </button>
-      {submitError && <p role="alert" className={FIELD_ERROR_CLASS}>{submitError}</p>}
+      {submitError ? (
+        <p role="alert" className={FIELD_ERROR_CLASS}>{submitError}</p>
+      ) : (
+        <p className="text-center text-small text-muted">{BOOKING_NEXT_STEP}</p>
+      )}
     </form>
   );
 }
