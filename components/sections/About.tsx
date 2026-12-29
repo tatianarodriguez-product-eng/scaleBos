@@ -4,7 +4,7 @@ import Image from 'next/image';
 export default function AboutSection() {
   return (
     <section aria-labelledby="about-title" className="overflow-hidden bg-navy-muted">
-      <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24 grid gap-6 lg:grid-cols-2 lg:gap-x-10">
+      <div className="mx-auto w-full max-w-page px-5 md:px-8 py-14 lg:py-24 grid gap-6 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-x-20">
         <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
           <p className="text-tag font-bold uppercase text-primary">About me</p>
           <h2 id="about-title" className="text-h2 lg:text-h2-lg font-bold text-pretty text-foreground mt-3 lg:mt-4">
@@ -14,7 +14,7 @@ export default function AboutSection() {
 
         <div className="relative lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">
           <div className="bg-(image:--gradient-photo-glow) pointer-events-none absolute left-1/2 top-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 lg:h-225 lg:w-225" aria-hidden="true" />
-          <div className="relative rounded-2xl bg-card p-2 shadow-photo md:mx-auto md:w-full md:max-w-md lg:max-w-115 lg:p-3 lg:shadow-photo-lg">
+          <div className="relative rounded-2xl bg-card p-2 shadow-photo md:mx-auto md:w-full md:max-w-md lg:mx-0 lg:max-w-115 lg:p-3 lg:shadow-photo-lg">
             <div className="relative aspect-[334/306] overflow-hidden rounded-lg lg:aspect-[436/470]">
               <Image
                 src="/images/przemek-about.jpg"
@@ -27,11 +27,11 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance space-y-4 lg:col-start-2 lg:row-start-2 lg:self-start lg:pb-18">
+        <div className="text-body lg:text-body-lg text-muted [&_strong]:font-semibold [&_strong]:text-foreground lg:[&_p]:text-balance space-y-4 lg:col-start-2 lg:row-start-2 lg:max-w-130 lg:self-start lg:pb-18">
           <p>
             Hey, I&apos;m Przemek, and for years,<br className="hidden xl:block" /> I thought I was <strong>just a messy person</strong>.
           </p>
-          <p>I <strong>always missed deadlines</strong>, replied to messages too late, and ended most days with half my list undone.</p>
+          <p>I <strong>always missed deadlines</strong> and ended most days with <strong>half my list undone</strong>.</p>
           <p>
             After testing countless productivity methods,{" "}
             I created a system that finally made me <strong>feel in control</strong>.

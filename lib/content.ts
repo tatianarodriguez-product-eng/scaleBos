@@ -56,7 +56,7 @@ export const steps = [
   {
     week: "WEEKS 2–3",
     title: "Build the system",
-    description: "I build the system around how your business works, move your data in, and connect your AI Brain to your tools.",
+    description: "I build your system, move all your clients, payments, and content in, and connect it to your AI Brain.",
   },
   {
     week: "WEEK 4",
