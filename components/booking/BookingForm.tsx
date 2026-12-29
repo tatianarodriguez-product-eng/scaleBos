@@ -6,6 +6,7 @@ import { BOOKING_FORM_OPTIONS, BOOKING_SUBMIT_ERROR } from '@/lib/content';
 import { submitLead } from '@/lib/lead-api';
 import { EMPTY_LEAD, validateLead, validateLeadField, type LeadField, type LeadFormErrors } from '@/lib/lead-form';
 import type { LeadDetails, SavedLead, UtmParams } from '@/lib/leads';
+import { LEAD_SUBMITTED_EVENT } from '@/lib/tracking';
 import { readUtm } from '@/lib/utm';
 import { FIELD_ERROR_CLASS, SelectField, TextField } from './FormFields';
 
@@ -49,8 +50,8 @@ export function BookingForm({ onLeadSaved }: { onLeadSaved: (lead: SavedLead) =>
       setIsSubmitting(false);
     }
 
-    // Tracking hook (Meta Pixel 'Lead', GA4) goes here once consent + IDs are in
-    window.dispatchEvent(new CustomEvent('sb:lead-submitted'));
+    // Heard by lib/tracking.ts (Meta Pixel 'Lead', GA4), only if the visitor accepted cookies
+    window.dispatchEvent(new Event(LEAD_SUBMITTED_EVENT));
     onLeadSaved({ id, name: details.fullName.trim(), email: details.email.trim(), utm });
   };
 

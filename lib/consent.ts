@@ -11,8 +11,12 @@ const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
 export const CONSENT_EVENT = 'sb:consent';
 export const OPEN_SETTINGS_EVENT = 'sb:open-cookie-settings';
 
+// Browser storage blocked or full: the choice lives here, for this page view only
+let unsavedChoice: ConsentState | null = null;
+
 export function getConsent(): ConsentState | null {
   if (typeof window === 'undefined') return null;
+  if (unsavedChoice) return unsavedChoice;
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (!saved || (saved.state !== 'granted' && saved.state !== 'denied')) return null;
@@ -27,8 +31,9 @@ export function setConsent(state: ConsentState) {
   const previous = getConsent();
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state, at: Date.now() }));
+    unsavedChoice = null;
   } catch {
-    // Storage blocked: the choice only lasts for this page view
+    unsavedChoice = state;
   }
   window.dispatchEvent(new CustomEvent<ConsentState>(CONSENT_EVENT, { detail: state }));
   // Trackers that already loaded can't be switched off in place: reload so they're gone
@@ -48,6 +53,14 @@ export function onConsentGranted(callback: () => void) {
     }
   };
   window.addEventListener(CONSENT_EVENT, listener);
+}
+
+// Runs when the visitor rejects cookies in another open tab
+export function onConsentWithdrawnElsewhere(callback: () => void) {
+  window.addEventListener('storage', (e) => {
+    const isConsentChange = e.key === STORAGE_KEY || e.key === null; // null = all storage cleared
+    if (isConsentChange && getConsent() !== 'granted') callback();
+  });
 }
 
 export function openCookieSettings() {
