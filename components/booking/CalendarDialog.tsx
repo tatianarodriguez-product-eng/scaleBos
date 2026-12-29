@@ -7,6 +7,7 @@ import { BOOKING_CALENDAR_LOADING, BOOKING_CALENDAR_SUBTITLE } from '@/lib/conte
 import { isCalendlyBooking, isCalendlyShown, showCalendlyCalendar } from '@/lib/calendly';
 import { markLeadBooked } from '@/lib/lead-api';
 import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
+import { BOOKING_SCHEDULED_EVENT } from '@/lib/tracking';
 
 // Pop-up with the Calendly calendar; opens every time a new lead is saved
 export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
@@ -29,15 +30,15 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
     return () => window.removeEventListener('message', onMessage);
   }, [lead]);
 
-  // Calendly tells the page when a time is booked: mark the lead as Booked in Notion
+  // Calendly tells the page when a time is booked: count it, and mark the lead as Booked in Notion.
+  // A booking counts even when the lead wasn't saved in Notion (no ID)
   useEffect(() => {
-    const leadId = lead?.id;
-    if (!leadId) return;
+    if (!lead) return;
     const onMessage = (event: MessageEvent) => {
       if (!isCalendlyBooking(event)) return;
-      markLeadBooked(leadId);
-      // Tracking hook (Meta Pixel 'Schedule', GA4) goes here once consent + IDs are in
-      window.dispatchEvent(new CustomEvent('sb:booking-scheduled'));
+      if (lead.id) markLeadBooked(lead.id);
+      // Heard by lib/tracking.ts (Meta Pixel 'Schedule', GA4), only if the visitor accepted cookies
+      window.dispatchEvent(new Event(BOOKING_SCHEDULED_EVENT));
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
