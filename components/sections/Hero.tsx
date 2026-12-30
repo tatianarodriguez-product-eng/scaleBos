@@ -26,8 +26,9 @@ export function Hero() {
               </h1>
             </div>
 
-            <p className="text-body-lg leading-6.75 text-muted lg:mt-6 lg:max-w-170 lg:text-balance lg:text-title-lg lg:leading-9.5 lg:font-normal lg:tracking-normal">
-              I install a done-for-you, <strong className="font-semibold text-foreground">AI-powered operating system</strong><br className="hidden xl:inline" /> so your team and AI&nbsp;agents free up your busy schedule.
+            {/* Phones: fixed 3-line shape, each line longer than the last; the size eases down on phones under 390px so the last line fits (30 Dec) */}
+            <p className="text-body-lg leading-6.75 text-muted max-sm:text-[clamp(0.98rem,calc((100vw-2.5rem)/20.4),1.0625rem)] lg:mt-6 lg:max-w-170 lg:text-balance lg:text-title-lg lg:leading-9.5 lg:font-normal lg:tracking-normal">
+              I install a done-for-you, <strong className="font-semibold text-foreground">AI-powered <br className="sm:hidden" />operating system</strong><br className="hidden xl:inline" /> <span className="xl:whitespace-nowrap">so your team and <br className="sm:hidden" />AI agents can free up your busy&nbsp;schedule.</span>
             </p>
 
             {/* Button + how the free audit works. Side by side from xl (1280px), stacked below that */}
