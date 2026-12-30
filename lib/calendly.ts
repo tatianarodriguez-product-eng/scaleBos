@@ -1,4 +1,4 @@
-import { CALENDLY_URL, UTM_KEYS, type UtmParams } from '@/lib/leads';
+import { CALENDLY_URL, UTM_KEYS, type SavedLead, type UtmParams } from '@/lib/leads';
 
 // Minimal typing for Calendly's embed script (assets.calendly.com)
 interface CalendlyApi {
@@ -16,6 +16,7 @@ declare global {
 const CALENDLY_ORIGIN = 'https://calendly.com';
 const CALENDLY_SCRIPT = 'https://assets.calendly.com/assets/external/widget.js';
 const CALENDLY_CSS = 'https://assets.calendly.com/assets/external/widget.css';
+const MAX_PARAM_LENGTH = 200; // keeps the link from growing too long
 const CALENDLY_EMBED_URL = `${CALENDLY_URL}?hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1`;
 
 // Calendly's widget takes camelCase UTM keys: utm_source -> utmSource
@@ -61,6 +62,17 @@ export async function showCalendlyCalendar(
   const calendly = await loadCalendly();
   container.replaceChildren();
   calendly.initInlineWidget({ url: CALENDLY_EMBED_URL, parentElement: container, prefill, utm: toCalendlyUtm(utm) });
+}
+
+// Opens the calendar on calendly.com in a new tab, with the lead's name, email and UTM tags already filled in
+export function openCalendlyTab({ name, email, utm }: SavedLead): void {
+  const url = new URL(CALENDLY_URL);
+  const utmTags = UTM_KEYS.map((key) => [key, utm[key]]);
+  [['name', name], ['email', email], ...utmTags].forEach(([key, value]) => {
+    if (value) url.searchParams.set(key, value.slice(0, MAX_PARAM_LENGTH));
+  });
+  url.search = url.search.replaceAll('+', '%20'); // spaces as %20: a "+" could end up in the name (a typed "+" is already %2B)
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 // True when a window message is Calendly saying the calendar is on screen
