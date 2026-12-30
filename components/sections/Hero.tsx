@@ -27,7 +27,7 @@ export function Hero() {
             </div>
 
             <p className="text-body-lg leading-6.75 text-muted lg:mt-6 lg:max-w-170 lg:text-balance lg:text-title-lg lg:leading-9.5 lg:font-normal lg:tracking-normal">
-              I install a done-for-you, <strong className="font-semibold text-foreground">AI-powered operating system</strong><br className="hidden xl:inline" /> so your team and AI&nbsp;agents free up your busy schedule.
+              I install a done-for-you, <strong className="font-semibold text-foreground">AI-powered operating system</strong><br className="hidden xl:inline" /> <span className="xl:whitespace-nowrap">so your team and AI agents can free up your busy&nbsp;schedule.</span>
             </p>
 
             {/* Button + how the free audit works. Side by side from xl (1280px), stacked below that */}
