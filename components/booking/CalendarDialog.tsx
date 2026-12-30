@@ -20,7 +20,7 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
   // Open the pop-up and draw the calendar, prefilled with the lead's name and email
   useEffect(() => {
     if (!lead || !calendarRef.current) return;
-    dialogRef.current?.showModal();
+    if (!dialogRef.current?.open) dialogRef.current?.showModal();
     // Calendly blocked or offline: hide the loader, the "Open it in a new tab" link below still works
     showCalendlyCalendar(calendarRef.current, { name: lead.name, email: lead.email }, lead.utm).catch(() => setShownFor(lead));
     const onMessage = (event: MessageEvent) => {
@@ -34,8 +34,10 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
   // A booking counts even when the lead wasn't saved in Notion (no ID)
   useEffect(() => {
     if (!lead) return;
+    let isCounted = false; // one booking per lead, even if Calendly reports it twice
     const onMessage = (event: MessageEvent) => {
-      if (!isCalendlyBooking(event)) return;
+      if (isCounted || !isCalendlyBooking(event)) return;
+      isCounted = true;
       if (lead.id) markLeadBooked(lead.id);
       // Heard by lib/tracking.ts (Meta Pixel 'Schedule', GA4), only if the visitor accepted cookies
       window.dispatchEvent(new Event(BOOKING_SCHEDULED_EVENT));
@@ -48,6 +50,7 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
     <dialog ref={dialogRef} className="booking-dialog bg-card rounded-2xl shadow-2xl overflow-hidden">
       <div className="bg-card w-full h-[min(90dvh,50rem)] flex flex-col items-center p-5 pt-10 relative lg:p-8">
         <button
+          type="button"
           onClick={() => dialogRef.current?.close()}
           className="absolute top-4 right-4 p-2 text-muted hover:text-foreground bg-background rounded-full transition-colors"
           aria-label="Close calendar"
@@ -75,7 +78,7 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
         <Link
           href={CALENDLY_URL}
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           onClick={(event) => {
             if (!lead) return;
             event.preventDefault();
