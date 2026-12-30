@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // Business address and tax ID are added once ScaleBos is registered.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="16 November 2026">
+    <LegalPage title="Privacy Policy" updated="30 December 2026">
       <p>This policy explains what personal data we collect on scalebos.net, why we collect it, who we share it with and what your rights are.</p>
 
       <h2>1. Who is responsible for your data</h2>
@@ -32,6 +32,7 @@ export default function PrivacyPage() {
       <p><strong>When you book a call in Calendly:</strong> your name, email, the time you chose and anything you write in the optional notes field.</p>
       <p><strong>During the call:</strong> we talk over Google Meet. We do not record calls unless we ask you first and you agree.</p>
       <p><strong>When you email us:</strong> your email address and what you write.</p>
+      <p><strong>When you message us on WhatsApp:</strong> your phone number, your WhatsApp profile name and photo (if visible to us) and what you write or send.</p>
       <p><strong>When you browse the site:</strong> technical data such as your IP address, browser and device, which our hosting provider logs to keep the site running and secure. If you accept cookies, also how you use the site (see section 5).</p>
 
       <h2>3. Why we use it and on what legal basis</h2>
@@ -41,6 +42,7 @@ export default function PrivacyPage() {
         </thead>
         <tbody>
           <tr><td>Replying to your form, preparing and holding the audit call</td><td>Taking steps at your request before a possible contract (Art. 6(1)(b))</td></tr>
+          <tr><td>Replying to your emails and WhatsApp messages</td><td>Taking steps at your request before a possible contract (Art. 6(1)(b)), or our legitimate interest in answering people who write to us (Art. 6(1)(f))</td></tr>
           <tr><td>Following up after the call about our services</td><td>Our legitimate interest in replying to people who asked about our services (Art. 6(1)(f)). You can object at any time</td></tr>
           <tr><td>Measuring how the site and our ads perform, and showing our ads to the right people</td><td>Your consent, given in the cookie banner (Art. 6(1)(a))</td></tr>
           <tr><td>Keeping the site secure and working</td><td>Our legitimate interest (Art. 6(1)(f))</td></tr>
@@ -59,6 +61,7 @@ export default function PrivacyPage() {
         <li><strong>Google</strong> (email, calendar and Google Meet; Google Analytics if you accept cookies)</li>
         <li><strong>Vimeo</strong> (playing the testimonial videos)</li>
         <li><strong>Meta</strong> (Meta Pixel, only if you accept cookies). For the data the Pixel collects on our site and sends to Meta, Meta Platforms Ireland and we are joint controllers. Meta&apos;s own use of that data is explained in Meta&apos;s privacy policy.</li>
+        <li><strong>WhatsApp</strong> (messages, only if you write to us there). WhatsApp belongs to Meta. Its own use of your data is explained in WhatsApp&apos;s privacy policy.</li>
         <li><strong>Microsoft Clarity</strong> (heatmaps and session recordings, only if you accept cookies)</li>
       </ul>
       <p>Some of these providers are based in, or transfer data to, the United States. Where data leaves the European Economic Area, they rely on safeguards recognised by EU law, such as the EU-US Data Privacy Framework or the European Commission&apos;s Standard Contractual Clauses.</p>
@@ -78,7 +81,7 @@ export default function PrivacyPage() {
         <li><strong>People who booked or filled in the form but did not become clients:</strong> up to 24 months after our last contact, then deleted.</li>
         <li><strong>Clients:</strong> for the length of the work, and invoices for as long as Polish tax law requires.</li>
         <li><strong>Analytics data:</strong> according to each tool&apos;s settings (14 months in Google Analytics).</li>
-        <li><strong>Emails:</strong> as long as needed to handle the conversation.</li>
+        <li><strong>Emails and WhatsApp messages:</strong> as long as needed to handle the conversation.</li>
       </ul>
 
       <h2>7. Your rights</h2>
