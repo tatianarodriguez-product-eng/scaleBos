@@ -1,5 +1,7 @@
 import { CALENDLY_URL, UTM_KEYS, type SavedLead, type UtmParams } from '@/lib/leads';
 
+type CalendlyPrefill = Pick<SavedLead, 'name' | 'email'>;
+
 // Minimal typing for Calendly's embed script (assets.calendly.com)
 interface CalendlyApi {
   initInlineWidget: (opts: {
@@ -56,12 +58,20 @@ function toCalendlyUtm(utm: UtmParams): Record<string, string> {
 // Loads Calendly and draws the booking calendar inside `container`. Rejects if Calendly is blocked or offline.
 export async function showCalendlyCalendar(
   container: HTMLElement,
-  prefill: { name: string; email: string },
+  prefill: CalendlyPrefill,
   utm: UtmParams,
 ): Promise<void> {
   const calendly = await loadCalendly();
   container.replaceChildren();
   calendly.initInlineWidget({ url: CALENDLY_EMBED_URL, parentElement: container, prefill, utm: toCalendlyUtm(utm) });
+}
+
+// Calendly's widget sends the name and email to its iframe only once, right after it loads. If the iframe misses
+// that message (it reloads, or starts late), the fields stay empty: send it again on each Calendly step.
+// The message format is copied from Calendly's widget.js (as of 1 Dec 2026): check it there if the fields are ever empty again.
+export function resendCalendlyPrefill(container: HTMLElement | null, { name, email }: CalendlyPrefill): void {
+  const iframe = container?.querySelector('iframe');
+  iframe?.contentWindow?.postMessage({ event: 'calendly.prefill', payload: { name, email } }, CALENDLY_ORIGIN);
 }
 
 // Opens the calendar on calendly.com in a new tab, with the lead's name, email and UTM tags already filled in
@@ -78,6 +88,11 @@ export function openCalendlyTab({ name, email, utm }: SavedLead): void {
 // True when a window message is Calendly saying the calendar is on screen
 export function isCalendlyShown(event: MessageEvent): boolean {
   return event.origin === CALENDLY_ORIGIN && event.data?.event === 'calendly.event_type_viewed';
+}
+
+// True when a window message is Calendly saying the calendar or the details step is on screen, ready for the name and email
+export function isCalendlyReadyForPrefill(event: MessageEvent): boolean {
+  return isCalendlyShown(event) || (event.origin === CALENDLY_ORIGIN && event.data?.event === 'calendly.date_and_time_selected');
 }
 
 // True when a window message is Calendly saying a time was booked
