@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CloseIcon } from '@/components/ui/UiIcons';
 import { BOOKING_CALENDAR_LOADING, BOOKING_CALENDAR_SUBTITLE } from '@/lib/content';
-import { isCalendlyBooking, isCalendlyShown, openCalendlyTab, showCalendlyCalendar } from '@/lib/calendly';
+import {
+  isCalendlyBooking,
+  isCalendlyReadyForPrefill,
+  isCalendlyShown,
+  openCalendlyTab,
+  resendCalendlyPrefill,
+  showCalendlyCalendar,
+} from '@/lib/calendly';
 import { markLeadBooked } from '@/lib/lead-api';
 import { CALENDLY_URL, type SavedLead } from '@/lib/leads';
 import { BOOKING_SCHEDULED_EVENT } from '@/lib/tracking';
@@ -25,6 +32,7 @@ export function CalendarDialog({ lead }: { lead: SavedLead | null }) {
     showCalendlyCalendar(calendarRef.current, { name: lead.name, email: lead.email }, lead.utm).catch(() => setShownFor(lead));
     const onMessage = (event: MessageEvent) => {
       if (isCalendlyShown(event)) setShownFor(lead);
+      if (isCalendlyReadyForPrefill(event)) resendCalendlyPrefill(calendarRef.current, lead);
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
